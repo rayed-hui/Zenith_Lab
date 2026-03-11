@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Zenith Client Portal</title>
+    <!-- CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], space: ['Space Grotesk', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .reveal-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .client-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .client-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-[#f0f0ee] font-inter antialiased">
+
+    <div id="portal-layout" class="flex min-h-screen invisible">
+        <!-- Sidebar -->
+        <aside class="fixed inset-y-0 left-0 w-64 bg-light border-r border-[rgba(255,255,255,0.07)] hidden md:flex flex-col z-20">
+            <div class="p-8 border-b border-[rgba(255,255,255,0.07)] italic">
+                <a href="../index.html" class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-dark rounded flex items-center justify-center text-[#f0f0ee] text-sm">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <span class="font-syne font-bold text-xl tracking-tight">Zenith Lab</span>
+                </a>
+            </div>
+
+            <nav class="flex-1 p-6 space-y-2">
+                <a href="index.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl bg-light text-[#f0f0ee] font-bold transition-all">
+                    <i class="fa-solid fa-house text-primary"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="project.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+                    <i class="fa-solid fa-layer-group group-hover:text-primary transition-colors"></i>
+                    <span>Project Hub</span>
+                </a>
+                <a href="messages.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+                    <i class="fa-solid fa-comment group-hover:text-primary transition-colors"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="downloads.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+                    <i class="fa-solid fa-box-archive group-hover:text-primary transition-colors"></i>
+                    <span>Deliverables</span>
+                </a>
+            </nav>
+
+            <div class="p-6 border-t border-[rgba(255,255,255,0.07)]">
+                <button onclick="(async()=>{await ZenithPortalAuth.logoutClient(); window.location.href='login.html';})()"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 font-bold w-full transition-all">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1 md:ml-64 p-6 md:p-10 space-y-10">
+            <header class="flex flex-col md:flex-row md:items-center justify-between gap-6 reveal-up">
+                <div>
+                    <h1 class="text-3xl font-syne font-black text-[#f0f0ee]">Welcome back, <span
+                            id="client-name-span">Client</span></h1>
+                    <p class="text-[#555558] mt-1">Here's the latest update on your creative projects.</p>
+                </div>
+                <div
+                    class="flex items-center gap-4 bg-light p-2 pr-4 rounded-full border border-[rgba(255,255,255,0.07)] shadow-sm shrink-0">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                        <span id="client-initials">S</span>
+                    </div>
+                    <div class="text-sm">
+                        <p id="client-name-full" class="font-bold leading-none">Sophia Miller</p>
+                        <p id="client-email-display" class="text-xs text-[#555558] mt-0.5">bloom@tech.com</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Project Spotlight -->
+                <div class="lg:col-span-8 space-y-8">
+                    <div
+                        class="bg-dark rounded-3xl p-8 md:p-12 relative overflow-hidden group shadow-2xl shadow-indigo-100 reveal-up">
+                        <!-- Abstract glow -->
+                        <div
+                            class="absolute -right-20 -top-20 w-64 h-64 bg-primary/30 rounded-full blur-[100px] pointer-events-none group-hover:bg-primary/40 transition-all duration-700">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col md:flex-row gap-10">
+                            <div class="flex-1">
+                                <span
+                                    class="inline-block px-3 py-1 bg-light/10 text-[#f0f0ee] text-[10px] font-bold uppercase tracking-widest rounded-full mb-6 py-1.5 px-3">Active
+                                    Project</span>
+                                <h2 id="spotlight-project-title"
+                                    class="text-3xl md:text-4xl font-syne font-bold text-[#f0f0ee] mb-4">Brand Identity
+                                    Redesign</h2>
+                                <p id="spotlight-project-desc"
+                                    class="text-[#555558] text-sm mb-8 leading-relaxed max-w-lg">We're currently
+                                    finalizing the technical framework for your brand guidelines and motion assets.</p>
+
+                                <div class="bg-light/5 border border-[rgba(255,255,255,0.07)] rounded-2xl p-6 mb-8 backdrop-blur-sm">
+                                    <div class="flex justify-between items-center text-sm font-bold mb-3">
+                                        <span class="text-[#8a8a8a]">Overall Completion</span>
+                                        <span id="spotlight-project-progress" class="text-primary">65%</span>
+                                    </div>
+                                    <div class="w-full bg-light/10 rounded-full h-2">
+                                        <div id="spotlight-progress-bar"
+                                            class="bg-gradient-to-r from-primary to-secondary h-2 rounded-full transition-all duration-1000 ease-out"
+                                            style="width: 0%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-3">
+                                    <a href="project.html"
+                                        class="bg-light text-[#f0f0ee] hover:bg-light transition-all px-6 py-3 rounded-xl font-bold text-sm shadow-xl shadow-black/20">Project
+                                        Hub</a>
+                                    <a href="messages.html"
+                                        class="bg-light/10 hover:bg-light/20 border border-[rgba(255,255,255,0.07)] transition-all px-6 py-3 rounded-xl font-bold text-sm text-[#f0f0ee] backdrop-blur">Message
+                                        Team</a>
+                                </div>
+                            </div>
+
+                            <div class="w-full md:w-56 shrink-0 flex flex-col gap-4">
+                                <div
+                                    class="bg-light/5 border border-[rgba(255,255,255,0.07)] rounded-2xl p-5 text-center backdrop-blur-sm">
+                                    <i class="fa-solid fa-calendar-check text-2xl text-secondary mb-3"></i>
+                                    <p class="text-[10px] text-[#555558] uppercase tracking-widest font-black mb-1">
+                                        Target Date</p>
+                                    <p id="spotlight-project-date" class="font-bold text-[#f0f0ee] text-lg">Dec 15, 2024</p>
+                                </div>
+                                <div
+                                    class="bg-light/5 border border-[rgba(255,255,255,0.07)] rounded-2xl p-5 text-center backdrop-blur-sm">
+                                    <i class="fa-solid fa-check-double text-2xl text-emerald-400 mb-3"></i>
+                                    <p class="text-[10px] text-[#555558] uppercase tracking-widest font-black mb-1">
+                                        Status</p>
+                                    <p id="spotlight-project-status" class="font-bold text-emerald-400">In Progress</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal-up">
+                        <div class="bg-light rounded-3xl border border-[rgba(255,255,255,0.07)] p-8 client-card">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-lg text-[#f0f0ee]">Latest Updates</h3>
+                                <i class="fa-solid fa-clock-rotate-left text-[#555558]"></i>
+                            </div>
+                            <ul id="updates-list" class="space-y-4">
+                                <li class="flex gap-3">
+                                    <div class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></div>
+                                    <p class="text-sm text-[#8a8a8a]">Initial design concepts approved by board.</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-light rounded-3xl border border-[rgba(255,255,255,0.07)] p-8 client-card">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-bold text-lg text-[#f0f0ee]">Recent Deliverables</h3>
+                                <a href="downloads.html" class="text-xs font-bold text-primary hover:underline">View
+                                    All</a>
+                            </div>
+                            <div id="deliverables-preview" class="space-y-3">
+                                <!-- File link item -->
+                                <div
+                                    class="flex items-center justify-between p-3 rounded-xl bg-dark border border-[rgba(255,255,255,0.07)] group cursor-pointer hover:border-primary/20 transition-all">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-file-pdf text-red-500"></i>
+                                        <span
+                                            class="text-xs font-bold text-[#8a8a8a] group-hover:text-primary">Guidelines_V1.pdf</span>
+                                    </div>
+                                    <i
+                                        class="fa-solid fa-chevron-right text-[10px] text-[#555558] group-hover:translate-x-1 transition-all"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Content -->
+                <div class="lg:col-span-4 space-y-8">
+                    <div class="bg-light rounded-3xl border border-[rgba(255,255,255,0.07)] p-8 reveal-up shadow-sm">
+                        <h3 class="font-bold text-lg text-[#f0f0ee] mb-6">Your Staff Leads</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80"
+                                    alt="Julian"
+                                    class="w-12 h-12 rounded-full object-cover grayscale hover:grayscale-0 transition-all cursor-pointer">
+                                <div>
+                                    <p class="text-sm font-bold text-[#f0f0ee]">Julian Vane</p>
+                                    <p class="text-xs text-[#555558]">Creative Strategy</p>
+                                </div>
+                                <a href="messages.html"
+                                    class="ml-auto w-8 h-8 rounded-full bg-dark text-[#555558] hover:bg-primary hover:text-[#f0f0ee] transition-all flex items-center justify-center">
+                                    <i class="fa-solid fa-comment-dots text-xs"></i>
+                                </a>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-light flex items-center justify-center text-[#555558]">
+                                    <i class="fa-solid fa-user-gear"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-[#f0f0ee]">David Bo</p>
+                                    <p class="text-xs text-[#555558]">Motion & Animation</p>
+                                </div>
+                                <a href="messages.html"
+                                    class="ml-auto w-8 h-8 rounded-full bg-dark text-[#555558] hover:bg-primary hover:text-[#f0f0ee] transition-all flex items-center justify-center">
+                                    <i class="fa-solid fa-comment-dots text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="mt-8 pt-8 border-t border-[rgba(255,255,255,0.07)]">
+                            <p class="text-xs text-[#555558] mb-4 leading-relaxed italic">\"Our team is working
+                                dedicatedly to bring your vision to life. Feel free to reach out anytime.\"</p>
+                            <button
+                                class="w-full py-3 bg-elevated text-[#f0f0ee] rounded-xl font-bold text-sm hover:bg-primary transition-all shadow-lg shadow-black/10">Schedule
+                                Sync</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-600 rounded-3xl p-8 text-[#f0f0ee] relative overflow-hidden group reveal-up">
+                        <div
+                            class="absolute -right-10 -bottom-10 w-32 h-32 bg-light/10 rounded-full blur-[40px] group-hover:scale-150 transition-all duration-700">
+                        </div>
+                        <h4 class="font-bold mb-2">Technical Support</h4>
+                        <p class="text-[#8a8a8a] text-sm mb-6 leading-relaxed">Having issues with your portal or
+                            deliverables? Our support lead is online.</p>
+                        <button
+                            class="bg-light/20 hover:bg-light/30 transition-all px-4 py-2 rounded-lg text-xs font-bold border border-[rgba(255,255,255,0.07)]">Talk
+                            to Support</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/portal-auth.js"></script>
+    <script src="../js/portal-db.js"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/cursor.js"></script>
+    <script>
+        ZenithPortalAuth.ready().then(async () => {
+            if (!ZenithPortalAuth.isClientLoggedIn()) {
+                window.location.replace('login.html');
+                return;
+            }
+            // DATA POPULATION
+            const name = ZenithPortalAuth.getClientName();
+            const email = ZenithPortalAuth.getClientEmail();
+            document.getElementById('client-name-span').textContent = name.split(' ')[0];
+            document.getElementById('client-name-full').textContent = name;
+            document.getElementById('client-email-display').textContent = email;
+            document.getElementById('client-initials').textContent = name.charAt(0);
+
+            document.getElementById('updates-list').innerHTML = Array.from({ length: 3 }).map(() => '<li class="flex gap-3 animate-pulse"><div class="w-1.5 h-1.5 rounded-full bg-elevated mt-1.5 shrink-0"></div><div style="height:10px;background:#1f1f24;border-radius:6px;width:92%;"></div></li>').join('');
+            document.getElementById('deliverables-preview').innerHTML = Array.from({ length: 3 }).map(() => '<div class="animate-pulse p-3 rounded-xl bg-dark border border-[rgba(255,255,255,0.07)]"><div style="height:10px;background:#1f1f24;border-radius:6px;width:75%;"></div></div>').join('');
+
+            // Fetch Project Data
+            const allProjects = await ZenithSupabase.getRows('client_projects', {
+                filters: { client_email: email },
+                orderBy: 'createdAt',
+                ascending: false
+            });
+            const allDownloads = await ZenithSupabase.getRows('client_downloads', {
+                filters: { client_email: email },
+                orderBy: 'date',
+                ascending: false
+            });
+            const projects = allProjects;
+            const downloads = allDownloads;
+
+            if (projects && projects.length > 0) {
+                const p = projects[0]; // Get first active
+                document.getElementById('spotlight-project-title').textContent = p.title;
+                document.getElementById('spotlight-project-desc').textContent = p.description;
+                document.getElementById('spotlight-project-progress').textContent = p.progress + '%';
+                document.getElementById('spotlight-project-date').textContent = new Date(p.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                document.getElementById('spotlight-project-status').textContent = p.status;
+
+                // Sync bar
+                setTimeout(() => {
+                    document.getElementById('spotlight-progress-bar').style.width = p.progress + '%';
+                }, 500);
+
+                // Updates
+                const updateEl = document.getElementById('updates-list');
+                updateEl.innerHTML = p.updates.map(u => `
+                    <li class="flex gap-3 items-start">
+                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></div>
+                        <p class="text-sm text-[#8a8a8a]">${u}</p>
+                    </li>
+                `).join('');
+            } else {
+                document.getElementById('spotlight-project-title').textContent = 'No active projects yet';
+                document.getElementById('spotlight-project-desc').textContent = 'Your studio workspace will appear here once a project is active.';
+                document.getElementById('spotlight-project-progress').textContent = '0%';
+                document.getElementById('spotlight-project-date').textContent = '--';
+                document.getElementById('spotlight-project-status').textContent = 'Waiting';
+                document.getElementById('updates-list').innerHTML = '<li class="text-sm text-[#555558]">No active projects yet</li>';
+            }
+
+            // Downloads Preview
+            const dlEl = document.getElementById('deliverables-preview');
+            if (downloads && downloads.length > 0) {
+                dlEl.innerHTML = downloads.slice(0, 3).map(d => `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-dark border border-[rgba(255,255,255,0.07)] group cursor-pointer hover:border-primary/20 transition-all" onclick="alert('Downloading ${d.name}...')">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-${d.type === 'PDF' ? 'file-pdf text-red-500' : d.type === 'ZIP' ? 'file-zipper text-blue-500' : 'file text-primary'}"></i>
+                            <span class="text-xs font-bold text-[#8a8a8a] group-hover:text-primary">${d.name}</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-[#555558] group-hover:translate-x-1 transition-all"></i>
+                    </div>
+                `).join('');
+            } else {
+                dlEl.innerHTML = '<div class="text-sm text-[#555558]">No deliverables available yet</div>';
+            }
+
+            // Visible
+            document.getElementById('portal-layout').classList.remove('invisible');
+
+            // GSAP
+            if (typeof gsap !== 'undefined') {
+                gsap.from(".reveal-up", {
+                    y: 30, opacity: 0, duration: 1.2, ease: "power4.out", stagger: 0.15
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+
+
+
+

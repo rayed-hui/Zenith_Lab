@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages | Zenith Client Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-dark font-['Inter'] text-[#f0f0ee] h-screen flex overflow-hidden">
+
+  <!-- Mobile Menu Toggle Button -->
+  <button id="mobile-sidebar-toggle"
+    class="md:hidden fixed top-4 right-4 z-50 p-2 bg-light rounded-lg shadow-md border border-[rgba(255,255,255,0.07)]">
+    <i class="fa-solid fa-bars text-[#8a8a8a]"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <aside id="sidebar"
+    class="w-64 bg-light border-r border-[rgba(255,255,255,0.07)] flex flex-col shrink-0 fixed inset-y-0 left-0 z-40 transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300">
+    <div class="p-8 border-b border-[rgba(255,255,255,0.07)]">
+      <a href="../index.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-dark rounded flex items-center justify-center text-[#f0f0ee] text-sm">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <span class="font-syne font-bold text-xl tracking-tight">Zenith Lab</span>
+      </a>
+    </div>
+
+    <nav class="flex-1 p-6 space-y-2 overflow-y-auto">
+      <a href="index.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+        <i class="fa-solid fa-house group-hover:text-primary transition-colors"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="project.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+        <i class="fa-solid fa-layer-group group-hover:text-primary transition-colors"></i>
+        <span>Project Hub</span>
+      </a>
+      <a href="messages.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl bg-elevated text-[#f0f0ee] font-bold transition-all">
+        <i class="fa-solid fa-comment text-primary"></i>
+        <span>Messages</span>
+      </a>
+      <a href="downloads.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+        <i class="fa-solid fa-box-archive group-hover:text-primary transition-colors"></i>
+        <span>Deliverables</span>
+      </a>
+    </nav>
+
+    <div class="p-6 border-t border-[rgba(255,255,255,0.07)]">
+      <button onclick="(async()=>{await ZenithPortalAuth.logoutClient(); window.location.href='login.html';})()"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 font-bold w-full transition-all">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <div class="flex-1 flex flex-col overflow-hidden w-full">
+    <header
+      class="bg-light border-b border-[rgba(255,255,255,0.07)] h-[74px] flex items-center justify-between px-6 md:px-10 shrink-0">
+      <h1 class="font-syne text-xl font-bold">Project Messages</h1>
+      <div class="flex items-center gap-4">
+        <div class="text-right hidden sm:block">
+          <p id="client-name-header" class="text-sm font-bold leading-tight">Sophia Miller</p>
+          <p class="text-xs text-[#555558]">Project: Brand Identity Redesign</p>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+          <span id="client-initials-header">S</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="chat-layout" class="flex-1 flex flex-col bg-light overflow-hidden relative invisible">
+      <div class="flex-1 overflow-y-auto p-6 md:p-10 space-y-8" id="chat-stream">
+        <!-- Messages loaded here -->
+      </div>
+
+      <!-- Composer Area -->
+      <div class="bg-dark border-t border-[rgba(255,255,255,0.07)] p-6 shrink-0">
+        <form id="portal-chat" class="max-w-4xl mx-auto flex items-end gap-4">
+          <div
+            class="flex-1 bg-light border border-[rgba(255,255,255,0.07)] rounded-2xl flex items-center p-2 focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all shadow-sm">
+            <button type="button"
+              class="w-10 h-10 text-[#555558] hover:text-primary transition-colors flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-paperclip text-lg"></i>
+            </button>
+            <textarea id="portal-input" rows="1"
+              class="flex-1 bg-transparent border-none focus:ring-0 text-sm py-2 px-2 resize-none max-h-32 hide-scrollbar"
+              placeholder="Message to Zenith team..." required></textarea>
+          </div>
+          <button type="submit"
+            class="w-12 h-12 rounded-2xl bg-elevated text-[#f0f0ee] shadow-lg hover:shadow-xl hover:bg-primary transition-all flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-paper-plane mr-0.5 mt-0.5"></i>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script>
+    const TEAM_REPLY_MARKER = '\n\n[TEAM_REPLY]\n';
+
+    function escapeHtml(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function splitMessageContent(raw) {
+      const text = String(raw || '');
+      if (text.includes(TEAM_REPLY_MARKER)) {
+        const parts = text.split(TEAM_REPLY_MARKER);
+        return { client: parts[0] || '', team: parts.slice(1).join(TEAM_REPLY_MARKER) || '' };
+      }
+      if (text.includes('\n\n--- Team Reply ---\n')) {
+        const legacyParts = text.split('\n\n--- Team Reply ---\n');
+        return { client: legacyParts[0] || '', team: legacyParts.slice(1).join('\n\n--- Team Reply ---\n') || '' };
+      }
+      return { client: text, team: '' };
+    }
+
+    function renderBubble(options) {
+      const isTeam = options.isTeam;
+      const text = options.text;
+      const time = options.time;
+      const label = options.label;
+      return `
+        <div class="flex gap-4 mb-8 ${isTeam ? '' : 'flex-row-reverse animate-slide-up'}">
+          <div class="w-10 h-10 rounded-full flex shrink-0 items-center justify-center font-bold text-[#f0f0ee] shadow-md ${isTeam ? 'bg-elevated' : 'bg-primary'}" title="${isTeam ? 'Zenith Team' : 'You'}">
+            ${isTeam ? 'Z' : 'Y'}
+          </div>
+          <div class="flex flex-col ${isTeam ? 'items-start' : 'items-end'} max-w-[80%]">
+            <span class="text-[10px] font-bold text-[#555558] mb-2 ${isTeam ? 'ml-1' : 'mr-1'} uppercase tracking-wider">
+              ${label} &bull; ${time}
+            </span>
+            <div class="p-4 text-sm leading-relaxed shadow-sm ${isTeam ? 'bg-light border border-[rgba(255,255,255,0.07)] text-[#8a8a8a] rounded-2xl rounded-tl-none' : 'bg-elevated text-[#f0f0ee] rounded-2xl rounded-tr-none'}">
+              <p>${escapeHtml(text).replace(/\n/g, '<br>')}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    ZenithPortalAuth.ready().then(async () => {
+      if (!ZenithPortalAuth.isClientLoggedIn()) {
+        window.location.replace('login.html');
+        return;
+      }
+
+      const clientName = ZenithPortalAuth.getClientName();
+      const email = ZenithPortalAuth.getClientEmail();
+      document.getElementById('client-name-header').textContent = clientName;
+      document.getElementById('client-initials-header').textContent = clientName.charAt(0);
+
+      const chatStream = document.getElementById('chat-stream');
+      const chatLayout = document.getElementById('chat-layout');
+      const chatForm = document.getElementById('portal-chat');
+      const chatInput = document.getElementById('portal-input');
+      const sidebar = document.getElementById('sidebar');
+      const toggle = document.getElementById('mobile-sidebar-toggle');
+      let rows = [];
+
+      function renderMessages() {
+        chatStream.innerHTML = '';
+        const startBadge = `
+          <div class="flex items-center justify-center my-6">
+            <span class="text-[10px] font-black uppercase tracking-widest text-[#555558] bg-light px-3 py-1 rounded-full border border-[rgba(255,255,255,0.07)]">Vault Opened: Oct 15, 2024</span>
+          </div>
+        `;
+        chatStream.insertAdjacentHTML('beforeend', startBadge);
+
+        if (!rows.length) {
+          chatStream.insertAdjacentHTML('beforeend', '<div class="text-center text-[#555558] text-sm py-6">Your inbox is empty</div>');
+          return;
+        }
+
+        rows.forEach((row) => {
+          const createdAt = row.created_at ? new Date(row.created_at) : new Date();
+          const timeLabel = createdAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          const parts = splitMessageContent(row.message || '');
+          const clientText = parts.client || row.message || '';
+          chatStream.insertAdjacentHTML('beforeend', renderBubble({
+            isTeam: false,
+            text: clientText,
+            time: timeLabel,
+            label: 'You'
+          }));
+
+          if (parts.team) {
+            chatStream.insertAdjacentHTML('beforeend', renderBubble({
+              isTeam: true,
+              text: parts.team,
+              time: timeLabel,
+              label: 'Zenith Team'
+            }));
+          }
+        });
+
+        chatStream.scrollTo({ top: chatStream.scrollHeight, behavior: 'auto' });
+      }
+
+      function renderLoading() {
+        chatStream.innerHTML = Array.from({ length: 5 }).map(() => '<div class="animate-pulse flex gap-4"><div class="w-10 h-10 rounded-full bg-elevated"></div><div class="flex-1"><div style="height:10px;background:#1f1f24;border-radius:6px;width:35%;margin-bottom:8px;"></div><div style="height:12px;background:#18181c;border-radius:6px;width:80%;"></div></div></div>').join('');
+      }
+
+      async function loadMessages() {
+        renderLoading();
+        const { data, error } = await _supabase
+          .from('messages')
+          .select('id,name,email,subject,message,status,source,created_at')
+          .eq('email', email)
+          .order('created_at', { ascending: true });
+
+        if (error) {
+          chatStream.innerHTML = '<div class="text-center text-red-500 text-sm py-6">Failed to load messages.</div>';
+          return;
+        }
+
+        rows = Array.isArray(data) ? data : [];
+        renderMessages();
+        chatLayout.classList.remove('invisible');
+      }
+
+      chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        const { error } = await _supabase.from('messages').insert([{
+          name: clientName,
+          email: email,
+          subject: 'Client Portal Message',
+          message: text,
+          status: 'unread',
+          source: 'client_portal'
+        }]);
+
+        if (error) {
+          alert('Failed to send message. Please try again.');
+          return;
+        }
+
+        chatInput.value = '';
+        chatInput.style.height = 'auto';
+        await loadMessages();
+      });
+
+      chatInput.addEventListener('input', function () {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+      });
+
+      chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.requestSubmit();
+        }
+      });
+
+      toggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+      });
+
+      await loadMessages();
+    });
+
+    const style = document.head.appendChild(document.createElement('style'));
+    style.innerHTML = `
+      @keyframes slide-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .animate-slide-up { animation: slide-up 0.3s ease-out forwards; }
+    `;
+  </script>
+</body>
+
+</html>
+
+
+

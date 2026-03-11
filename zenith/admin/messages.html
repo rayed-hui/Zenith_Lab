@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Messages | Zenith Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+  <style>body{opacity:1!important;visibility:visible!important}.reveal-up{opacity:1;transform:translateY(0)}</style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="brand"><i class="fa-solid fa-cube" style="color:var(--primary)"></i> Zenith Admin</div>
+      <nav class="sidebar-nav">
+        <p class="sidebar-group">Overview</p>
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+        <a href="analytics.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+        <a href="messages.html" class="nav-link active"><i class="fa-solid fa-inbox"></i> Messages <span class="badge" id="sidebar-msg-badge">0</span></a>
+        <p class="sidebar-group">Management</p>
+        <a href="portfolio-manager.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+        <a href="store-manager.html" class="nav-link"><i class="fa-solid fa-store"></i> Store Assets</a>
+        <a href="orders.html" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Orders</a>
+        <a href="testimonials-manager.html" class="nav-link"><i class="fa-solid fa-quote-left"></i> Testimonials</a>
+        <a href="blog-manager.html" class="nav-link"><i class="fa-solid fa-pen-nib"></i> Blog Manager</a>
+        <p class="sidebar-group">Owner</p>
+        <a href="team-manager.html" class="nav-link"><i class="fa-solid fa-users"></i> Team Manager</a>
+        <a href="staff-accounts.html" class="nav-link"><i class="fa-solid fa-user-shield"></i> Staff Accounts</a>
+        <p class="sidebar-group">System</p>
+        <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+        <button class="nav-link" style="width:100%;border:0;text-align:left;background:transparent;" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+      </nav>
+    </aside>
+    <section class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-title">Messages</div>
+        <div class="topbar-actions">
+          <span class="notification-meta"><strong data-admin-name></strong> (<span data-admin-role></span>)</span>
+          <a href="../index.html" target="_blank" class="btn btn-outline" style="text-decoration:none;">View Site</a>
+        </div>
+      </header>
+      <main class="main-content" style="display:flex;gap:1rem;height:calc(100vh - 80px);padding:1rem;">
+        <div id="thread-list" style="width:340px;min-width:280px;overflow-y:auto;border-right:1px solid var(--line);padding-right:1rem;"></div>
+        <div id="conversation-view" style="flex:1;display:flex;flex-direction:column;">
+          <div id="conv-placeholder" style="flex:1;display:flex;align-items:center;justify-content:center;color:#555558;">
+            <div style="text-align:center"><i class="fa-solid fa-inbox" style="font-size:3rem;opacity:.3;margin-bottom:1rem;display:block;"></i><p>Select a conversation</p></div>
+          </div>
+          <div id="conv-header" style="display:none;padding:1rem;border-bottom:1px solid var(--line);"><h3 id="conv-name" style="font-weight:700;font-size:1.1rem;"></h3><p id="conv-subject" style="color:#8a8a8a;font-size:.85rem;"></p></div>
+          <div id="conv-messages" style="display:none;flex:1;overflow-y:auto;padding:1rem;"></div>
+          <div id="conv-reply" style="display:none;padding:1rem;border-top:1px solid var(--line);"><div style="display:flex;gap:.5rem;"><input id="reply-input" type="text" placeholder="Type a reply..." style="flex:1;padding:.6rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem;"><button id="reply-send" class="btn btn-primary" style="border-radius:999px;padding:.6rem 1.2rem;">Send</button></div></div>
+        </div>
+      </main>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="admin.js"></script>
+<script>
+    const TEAM_REPLY_MARKER = '\n\n[TEAM_REPLY]\n';
+
+    function escapeHtml(value){
+      return String(value || '')
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#39;');
+    }
+
+    function splitMessageContent(raw){
+      const text = String(raw || '');
+      if(text.includes(TEAM_REPLY_MARKER)){
+        const parts = text.split(TEAM_REPLY_MARKER);
+        return { client: parts[0] || '', reply: parts.slice(1).join(TEAM_REPLY_MARKER) || '' };
+      }
+      if(text.includes('\n\n--- Team Reply ---\n')){
+        const legacy = text.split('\n\n--- Team Reply ---\n');
+        return { client: legacy[0] || '', reply: legacy.slice(1).join('\n\n--- Team Reply ---\n') || '' };
+      }
+      return { client: text, reply: '' };
+    }
+
+    function toReplyMessage(existingMessage, replyText){
+      const parsed = splitMessageContent(existingMessage);
+      return (parsed.client || existingMessage || '') + TEAM_REPLY_MARKER + replyText;
+    }
+
+    ZenithPortalAuth.ready().then(async () => {
+      if(!ZenithPortalAuth.isAdminLoggedIn()){window.location.replace('login.html');return;}
+      document.querySelectorAll('[data-admin-name]').forEach(el=>el.textContent=ZenithPortalAuth.getAdminName());
+      document.querySelectorAll('[data-admin-role]').forEach(el=>el.textContent=ZenithPortalAuth.getAdminRole());
+      document.getElementById('logout-btn').addEventListener('click',async()=>{await ZenithPortalAuth.logoutAdmin();window.location.href='login.html';});
+
+      let activeThreadId = null;
+      let threads = [];
+
+      function getThreadById(id){
+        return threads.find(t => String(t.id) === String(id)) || null;
+      }
+
+      function renderLoading(){
+        document.getElementById('thread-list').innerHTML = Array.from({length:5}).map(() => '<div class="card animate-pulse" style="margin-bottom:.6rem;padding:.8rem;border:1px solid var(--line);"><div style="height:12px;background:#1f1f24;border-radius:6px;width:60%;margin-bottom:8px;"></div><div style="height:10px;background:#18181c;border-radius:6px;width:80%;margin-bottom:6px;"></div><div style="height:10px;background:#18181c;border-radius:6px;width:40%;"></div></div>').join('');
+      }
+
+      function renderThreads(){
+        if(!threads.length){
+          document.getElementById('thread-list').innerHTML = '<div class="card" style="padding:1.2rem;text-align:center;color:#8a8a8a;">Your inbox is empty</div>';
+          return;
+        }
+
+        document.getElementById('thread-list').innerHTML = threads.map(t => {
+          const isActive = String(activeThreadId) === String(t.id);
+          const isUnread = t.status === 'unread';
+          const rowStyle = isActive ? '2px solid var(--primary)' : (isUnread ? '1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.12);' : '1px solid var(--line);');
+          const timeLabel = t.created_at ? new Date(t.created_at).toLocaleString() : '';
+          return '<div class="card" style="cursor:pointer;margin-bottom:.6rem;border:'+rowStyle+';padding:.8rem;" data-thread="'+t.id+'"><div style="display:flex;justify-content:space-between;align-items:start;"><div><strong style="font-size:.95rem;">'+escapeHtml(t.name||'Client')+'</strong>'+(isUnread?' <span style="background:#ef4444;color:var(--text);font-size:10px;padding:1px 6px;border-radius:999px;margin-left:6px;">Unread</span>':'')+'<p style="color:#8a8a8a;font-size:.8rem;margin-top:2px;">'+escapeHtml(t.subject||'Inquiry')+'</p><p style="color:#555558;font-size:.75rem;margin-top:4px;">'+escapeHtml(t.source||'message')+' • '+escapeHtml(timeLabel)+'</p></div></div></div>';
+        }).join('');
+        document.querySelectorAll('[data-thread]').forEach(el=>{el.addEventListener('click',()=>openThread(el.dataset.thread));});
+      }
+
+      function renderConversation(thread){
+        const parsed = splitMessageContent(thread.message || '');
+        const createdAt = thread.created_at ? new Date(thread.created_at).toLocaleString() : '';
+        document.getElementById('conv-placeholder').style.display='none';
+        document.getElementById('conv-header').style.display='block';
+        document.getElementById('conv-messages').style.display='flex';
+        document.getElementById('conv-messages').style.flexDirection='column';
+        document.getElementById('conv-messages').style.gap='8px';
+        document.getElementById('conv-reply').style.display='block';
+        document.getElementById('conv-name').textContent=thread.name || 'Client';
+        document.getElementById('conv-subject').textContent=(thread.subject || 'Inquiry')+' - '+(thread.email || '')+' - '+(thread.status || 'read');
+
+        let html = '<div style="display:flex;justify-content:flex-start;"><div style="max-width:75%;padding:.7rem 1rem;border-radius:12px;font-size:.9rem;background:var(--card);color:var(--muted);border-bottom-left-radius:4px;">'+escapeHtml(parsed.client || '').replace(/\n/g,'<br>')+'<div style="font-size:.7rem;opacity:.6;margin-top:4px;">'+escapeHtml(createdAt)+'</div></div></div>';
+        if(parsed.reply){
+          html += '<div style="display:flex;justify-content:flex-end;"><div style="max-width:75%;padding:.7rem 1rem;border-radius:12px;font-size:.9rem;background:linear-gradient(135deg,#6C3BFF,#00C2FF);color:var(--text);border-bottom-right-radius:4px;">'+escapeHtml(parsed.reply).replace(/\n/g,'<br>')+'<div style="font-size:.7rem;opacity:.7;margin-top:4px;">Team reply</div></div></div>';
+        }
+        document.getElementById('conv-messages').innerHTML = html;
+        document.getElementById('conv-messages').scrollTop=document.getElementById('conv-messages').scrollHeight;
+      }
+
+      async function refreshThreads(){
+        renderLoading();
+        if (window.ZenithAdmin && typeof ZenithAdmin.refreshSidebarMessageBadge === 'function') {
+          await ZenithAdmin.refreshSidebarMessageBadge();
+        } else {
+          const { count } = await _supabase.from('messages').select('*', { count: 'exact', head: true }).eq('status', 'unread');
+          const badge = document.getElementById('sidebar-msg-badge');
+          if (badge) badge.textContent = String(Number.isFinite(count) ? count : 0);
+        }
+        const { data, error } = await _supabase
+          .from('messages')
+          .select('id,name,email,subject,message,status,source,created_at')
+          .order('created_at', { ascending: false });
+
+        if(error){
+          document.getElementById('thread-list').innerHTML = '<div class="card" style="padding:1.2rem;text-align:center;color:#ef4444;">Failed to load messages</div>';
+          return;
+        }
+
+        threads = Array.isArray(data) ? data : [];
+        renderThreads();
+        if(activeThreadId){
+          const active = getThreadById(activeThreadId);
+          if(active) renderConversation(active);
+        }
+      }
+
+      async function openThread(id){
+        activeThreadId = id;
+        let thread = getThreadById(id);
+        if(!thread) return;
+
+        if(thread.status === 'unread'){
+          const { data: updated, error } = await _supabase
+            .from('messages')
+            .update({ status: 'read' })
+            .eq('id', id)
+            .select('id,name,email,subject,message,status,source,created_at')
+            .single();
+          if(!error && updated) thread = updated;
+        }
+
+        const idx = threads.findIndex(t => String(t.id) === String(id));
+        if(idx > -1) threads[idx] = thread;
+        renderConversation(thread);
+        renderThreads();
+        if (window.ZenithAdmin && typeof ZenithAdmin.refreshSidebarMessageBadge === 'function') {
+          await ZenithAdmin.refreshSidebarMessageBadge();
+        } else {
+          const { count } = await _supabase.from('messages').select('*', { count: 'exact', head: true }).eq('status', 'unread');
+          const badge = document.getElementById('sidebar-msg-badge');
+          if (badge) badge.textContent = String(Number.isFinite(count) ? count : 0);
+        }
+      }
+
+      document.getElementById('reply-send').addEventListener('click', sendReply);
+      document.getElementById('reply-input').addEventListener('keydown', e => { if(e.key==='Enter') sendReply(); });
+
+      async function sendReply(){
+        const input = document.getElementById('reply-input');
+        const text = input.value.trim();
+        if(!text || !activeThreadId) return;
+        const thread = getThreadById(activeThreadId);
+        if(!thread) return;
+
+        const replyMessage = toReplyMessage(thread.message || '', text);
+        const { data: updated, error } = await _supabase
+          .from('messages')
+          .update({ message: replyMessage, status: 'replied' })
+          .eq('id', activeThreadId)
+          .select('id,name,email,subject,message,status,source,created_at')
+          .single();
+
+        if(error){
+          alert('Failed to send reply. Please try again.');
+          return;
+        }
+
+        input.value = '';
+        if(updated){
+          const idx = threads.findIndex(t => String(t.id) === String(activeThreadId));
+          if(idx > -1) threads[idx] = updated;
+          renderConversation(updated);
+          renderThreads();
+        }
+        if (window.ZenithAdmin && typeof ZenithAdmin.refreshSidebarMessageBadge === 'function') {
+          await ZenithAdmin.refreshSidebarMessageBadge();
+        } else {
+          const { count } = await _supabase.from('messages').select('*', { count: 'exact', head: true }).eq('status', 'unread');
+          const badge = document.getElementById('sidebar-msg-badge');
+          if (badge) badge.textContent = String(Number.isFinite(count) ? count : 0);
+        }
+      }
+
+      await refreshThreads();
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post | Zenith Lab</title>
+    <!-- CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], space: ['Space Grotesk', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .reveal-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blog-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #8a8a8a;
+        }
+
+        .blog-content h2 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #f0f0ee;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-[#f0f0ee] font-inter antialiased overflow-x-hidden">
+
+    <!-- Simple Navbar -->
+    <nav
+        class="fixed top-0 w-full z-[9999] bg-light/80 backdrop-blur-md border-b border-primary/10 py-4 transition-all duration-400">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="blog.html" class="flex items-center gap-3 group">
+                <i class="fa-solid fa-arrow-left text-lg text-[#555558] group-hover:text-primary transition-colors"></i>
+                <span
+                    class="font-syne font-bold text-lg text-[#8a8a8a] group-hover:text-[#f0f0ee] transition-colors">Back
+                    to Feed</span>
+            </a>
+            <span class="font-syne font-bold text-xl tracking-tight">Zenith Lab</span>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-24">
+        <article class="max-w-4xl mx-auto px-6">
+            <div id="post-header" class="mb-12 reveal-up">
+                <div class="flex gap-2 mb-6">
+                    <span id="post-category"
+                        class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest rounded">Tech</span>
+                </div>
+                <h1 id="post-title" class="text-4xl md:text-6xl font-syne font-black text-[#f0f0ee] leading-tight mb-8">
+                    Loading...</h1>
+                <div class="flex items-center gap-4 text-[#555558] font-medium">
+                    <div class="w-12 h-12 rounded-full bg-elevated overflow-hidden">
+                        <img id="author-img"
+                            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80"
+                            alt="Author">
+                    </div>
+                    <div>
+                        <p id="author-name" class="text-[#f0f0ee] font-bold">Julian Vane</p>
+                        <p id="post-date" class="text-xs">Oct 24, 2024 &bull; 8 min read</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="post-hero" class="mb-16 rounded-[2rem] overflow-hidden aspect-video bg-elevated reveal-up"
+                style="transition-delay: 0.1s;">
+                <img src="" class="w-full h-full object-cover" id="hero-img">
+            </div>
+
+            <div id="post-content" class="blog-content text-lg reveal-up" style="transition-delay: 0.2s;">
+                <!-- Content injected here -->
+            </div>
+
+            <div class="mt-20 pt-12 border-t border-[rgba(255,255,255,0.07)] reveal-up">
+                <h3 class="font-syne font-bold text-2xl mb-8">Share this insight</h3>
+                <div class="flex gap-4">
+                    <button
+                        class="w-12 h-12 rounded-full bg-light flex items-center justify-center hover:bg-primary hover:text-[#f0f0ee] transition-all"><i
+                            class="fa-brands fa-twitter"></i></button>
+                    <button
+                        class="w-12 h-12 rounded-full bg-light flex items-center justify-center hover:bg-primary hover:text-[#f0f0ee] transition-all"><i
+                            class="fa-brands fa-linkedin-in"></i></button>
+                    <button
+                        class="w-12 h-12 rounded-full bg-light flex items-center justify-center hover:bg-primary hover:text-[#f0f0ee] transition-all"><i
+                            class="fa-solid fa-link"></i></button>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="bg-dark text-[#f0f0ee] py-12 px-6 rounded-t-[3rem] mt-24">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="font-syne font-bold text-2xl mb-4">Zenith Lab</p>
+            <p class="text-[#555558] text-sm">Visual Excellence Defined &bull; &copy; 2024</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/portal-db.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/transitions.js"></script>
+    <script src="js/chat.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const postId = params.get('id');
+
+            if (!postId) {
+                window.location.href = 'blog.html';
+                return;
+            }
+
+            const post = await ZenithSupabase.getRowById('blog_posts', postId, {
+                fallbackCollection: 'blogPosts'
+            });
+
+            if (!post) {
+                window.location.href = 'blog.html';
+                return;
+            }
+
+            // Update Title
+            document.title = `${post.title} | Zenith Lab`;
+
+            // Inject Content
+            document.getElementById('post-title').textContent = post.title;
+            document.getElementById('post-category').textContent = (post.tags && post.tags[0]) || post.category || 'Insight';
+            document.getElementById('post-date').innerHTML = `${new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} &bull; 8 min read`;
+
+            const heroImg = document.getElementById('hero-img');
+            if (post.imageUrl) {
+                heroImg.src = post.imageUrl;
+            } else {
+                heroImg.src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80';
+            }
+
+            const contentDiv = document.getElementById('post-content');
+            // Mocking content parsing for newlines to paragraphs
+            const paragraphs = String(post.content || '').split('\n\n');
+            contentDiv.innerHTML = paragraphs.map(p => {
+                if (p.startsWith('-')) {
+                    const items = p.split('\n').map(li => `<li>${li.replace('-', '').trim()}</li>`).join('');
+                    return `<ul class="list-disc pl-6 mb-6 space-y-2 text-[#8a8a8a]">${items}</ul>`;
+                }
+                return `<p>${p}</p>`;
+            }).join('');
+
+            // GSAP reveal
+            if (typeof gsap !== 'undefined') {
+                gsap.from(".reveal-up", {
+                    y: 30,
+                    opacity: 0,
+                    duration: 1.2,
+                    stagger: 0.15,
+                    ease: "power4.out"
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+
+

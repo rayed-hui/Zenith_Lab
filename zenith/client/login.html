@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Login | Zenith Lab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .reveal-up {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#111114] font-['Inter'] text-[#f0f0ee] flex items-center justify-center p-6">
+  <div class="w-full max-w-md bg-[#18181c] border border-[rgba(255,255,255,0.07)] rounded-3xl shadow-xl p-8">
+    <div class="flex justify-center mb-10">
+      <div
+        class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-cyan-500 rounded-xl flex items-center justify-center text-[#f0f0ee] shadow-lg shadow-indigo-200">
+        <i class="fa-solid fa-cube text-2xl"></i>
+      </div>
+    </div>
+
+    <a href="../index.html"
+      class="text-sm font-semibold text-[#555558] hover:text-indigo-600 inline-flex items-center gap-2 mb-6 transition-colors"><i
+        class="fa-solid fa-arrow-left"></i> Back to site</a>
+    <h1 class="font-['Syne'] text-3xl font-bold">Client Portal</h1>
+    <p class="text-[#555558] mt-2 mb-8 lowercase tracking-tight">Enter your project credentials to access the vault.</p>
+
+    <div id="error-message"
+      class="hidden mb-6 p-4 bg-red-50 border border-red-100 text-red-600 text-sm rounded-xl font-medium">
+      Invalid email or password. Please try again or contact support.
+    </div>
+
+    <button id="google-login-btn" type="button"
+      class="w-full mb-5 inline-flex items-center justify-center gap-3 rounded-xl border border-[rgba(255,255,255,0.07)] bg-[#18181c] px-4 py-3 font-semibold text-[#f0f0ee] hover:bg-[#111114] transition-all">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="#EA4335"
+          d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 4 1.5l2.7-2.6C17 3.2 14.8 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12S6.6 21.8 12 21.8c6.9 0 9.1-4.8 9.1-7.3 0-.5 0-.8-.1-1.2H12z" />
+        <path fill="#34A853"
+          d="M2.2 7.6l3.2 2.3C6.2 8 8.9 6 12 6c1.9 0 3.2.8 4 1.5l2.7-2.6C17 3.2 14.8 2.2 12 2.2 8.2 2.2 4.9 4.3 2.2 7.6z" />
+        <path fill="#FBBC05"
+          d="M12 21.8c2.7 0 5-0.9 6.7-2.5l-3.1-2.5c-.8.6-2 1.1-3.6 1.1-4 0-5.2-2.6-5.5-3.9l-3.2 2.4C4.9 19.7 8.2 21.8 12 21.8z" />
+        <path fill="#4285F4"
+          d="M21.1 13.3H12v3.9h5.5c-.5 1.4-1.8 2.8-3.8 3.5l3.1 2.5c1.8-1.6 2.9-4 2.9-7 0-.5 0-.8-.1-1.2z" />
+      </svg>
+      Continue with Google
+    </button>
+
+    <form id="client-login-form" class="space-y-5">
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-widest text-[#555558] mb-2">Email Address</label>
+        <input id="client-email" type="email"
+          class="w-full rounded-xl border-[rgba(255,255,255,0.07)] bg-[#1f1f24] focus:ring-primary focus:border-primary transition-all p-3.5"
+          placeholder="client@zenithlab.studio" required>
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-widest text-[#555558] mb-2">Access Key
+          (Password)</label>
+        <div class="relative">
+          <input id="client-pass" type="password"
+            class="w-full rounded-xl border-[rgba(255,255,255,0.07)] bg-[#1f1f24] focus:ring-primary focus:border-primary transition-all p-3.5 pl-10"
+            placeholder="********" required>
+          <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-[#555558] text-sm"></i>
+        </div>
+      </div>
+      <button type="submit"
+        class="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-[#f0f0ee] font-bold shadow-lg shadow-indigo-100 hover:shadow-indigo-200 transition-all active:scale-[0.98]">Access
+        My Portal</button>
+    </form>
+
+    <p class="mt-8 text-center text-xs text-[#555558] font-medium">
+      Secured by <span class="text-indigo-600">ZenithVault</span>. &copy; 2024
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script>
+    ZenithPortalAuth.ready().then(async () => {
+      const errorEl = document.getElementById('error-message');
+      const form = document.getElementById('client-login-form');
+      const emailInput = document.getElementById('client-email');
+      const passInput = document.getElementById('client-pass');
+
+      function normalizeRole(role) {
+        const value = String(role || '').toLowerCase();
+        if (value === 'owner') return 'owner';
+        if (value === 'staff') return 'staff';
+        return 'client';
+      }
+
+      function getRedirectPath(role) {
+        if (role === 'owner') return '/owner/dashboard.html';
+        if (role === 'staff') return '/staff/dashboard.html';
+        return '/client/index.html';
+      }
+
+      async function getRoleForUser(user) {
+        if (!user) return 'client';
+        const byId = await _supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', user.id)
+          .maybeSingle();
+        if (byId.data?.role) return normalizeRole(byId.data.role);
+
+        const byEmail = await _supabase
+          .from('profiles')
+          .select('role')
+          .eq('email', user.email)
+          .limit(1);
+        return normalizeRole(byEmail.data?.[0]?.role);
+      }
+
+      async function redirectCurrentSession() {
+        const { data } = await _supabase.auth.getSession();
+        if (!data?.session?.user) return false;
+        const role = await getRoleForUser(data.session.user);
+        window.location.replace(getRedirectPath(role));
+        return true;
+      }
+
+      if (await redirectCurrentSession()) return;
+
+      document.getElementById('google-login-btn').addEventListener('click', async function () {
+        errorEl.classList.add('hidden');
+        await _supabase.auth.signInWithOAuth({
+          provider: 'google',
+          options: {
+            redirectTo: window.location.origin + '/client/auth-callback.html'
+          }
+        });
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        errorEl.classList.add('hidden');
+
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passInput.value;
+        const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
+
+        if (error || !data?.user) {
+          errorEl.textContent = error?.message || 'Invalid email or password. Please try again or contact support.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        const role = await getRoleForUser(data.user);
+        window.location.replace(getRedirectPath(role));
+      });
+    });
+  </script>
+</body>
+
+</html>
+
+
+
+

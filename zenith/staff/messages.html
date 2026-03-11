@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat | Zenith Internal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { opacity: 1 !important; visibility: visible !important; }
+        .reveal-up { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+
+<body class="bg-dark h-full font-inter text-[#f0f0ee] flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-light text-[#f0f0ee] flex flex-col transition-all duration-300 z-20 flex-shrink-0">
+        <div class="h-20 flex items-center px-6 border-b border-[rgba(255,255,255,0.07)]">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-cube text-secondary text-xl"></i>
+                <span class="font-syne font-bold text-xl">Zenith Internal</span>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+            <p class="px-3 text-xs font-bold text-[#555558] uppercase tracking-widest mb-2 mt-4">Workspace</p>
+            <a href="index.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8a8a8a] hover:bg-light/5 hover:text-[#f0f0ee] font-medium transition-colors"><i
+                    class="fa-solid fa-list-check w-5 text-center"></i> My Tasks</a>
+            <a href="#"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8a8a8a] hover:bg-light/5 hover:text-[#f0f0ee] font-medium transition-colors"><i
+                    class="fa-solid fa-folder-tree w-5 text-center"></i> Active Projects</a>
+            <a href="messages.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary/20 text-secondary font-bold"><i
+                    class="fa-solid fa-comments w-5 text-center"></i> Team Chat <span
+                    class="ml-auto bg-rose-500 text-[#f0f0ee] text-[10px] px-2 py-0.5 rounded-full">5</span></a>
+
+            <p class="px-3 text-xs font-bold text-[#555558] uppercase tracking-widest mb-2 mt-8">Resources</p>
+            <a href="#"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8a8a8a] hover:bg-light/5 hover:text-[#f0f0ee] font-medium transition-colors"><i
+                    class="fa-solid fa-swatchbook w-5 text-center"></i> Asset Library</a>
+            <a href="#"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8a8a8a] hover:bg-light/5 hover:text-[#f0f0ee] font-medium transition-colors"><i
+                    class="fa-solid fa-book w-5 text-center"></i> Documentation</a>
+        </nav>
+
+        <div class="p-4 border-t border-[rgba(255,255,255,0.07)] bg-elevated">
+            <div class="flex items-center gap-3 px-3 py-2">
+                <div
+                    class="w-8 h-8 rounded bg-secondary/20 text-secondary flex items-center justify-center font-bold text-sm shrink-0">
+                    DB</div>
+                <div class="overflow-hidden">
+                    <p class="text-sm font-bold text-[#f0f0ee] truncate">David Bo</p>
+                    <p class="text-xs text-[#555558] truncate">Motion Designer</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Chat Container -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-light">
+
+        <!-- Channels & DMs List -->
+        <div class="flex flex-1 overflow-hidden">
+            <div class="w-64 border-r border-[rgba(255,255,255,0.07)] flex flex-col bg-dark shrink-0">
+                <div class="p-4 border-b border-[rgba(255,255,255,0.07)]">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-[#f0f0ee]">Channels</h3>
+                        <button class="text-[#555558] hover:text-secondary"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="space-y-1">
+                        <a href="#"
+                            class="block px-3 py-2 rounded-lg text-[#8a8a8a] hover:bg-elevated font-medium text-sm"><span
+                                class="text-[#555558] mr-2">#</span> general</a>
+                        <a href="#"
+                            class="block px-3 py-2 rounded-lg text-[#8a8a8a] hover:bg-elevated font-medium text-sm"><span
+                                class="text-[#555558] mr-2">#</span> design-inspiration</a>
+                        <a href="#"
+                            class="block px-3 py-2 rounded-lg bg-secondary/10 text-secondary font-bold text-sm border-l-2 border-secondary"><span
+                                class="text-secondary/50 mr-2">#</span> project-horizon</a>
+                        <a href="#"
+                            class="block px-3 py-2 rounded-lg text-[#8a8a8a] hover:bg-elevated font-medium text-sm"><span
+                                class="text-[#555558] mr-2">#</span> development</a>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-8 mb-4">
+                        <h3 class="font-bold text-[#f0f0ee]">Direct Messages</h3>
+                        <button class="text-[#555558] hover:text-secondary"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="space-y-1">
+                        <a href="#"
+                            class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#8a8a8a] hover:bg-elevated font-medium text-sm">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Julian Vane
+                        </a>
+                        <a href="#"
+                            class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#8a8a8a] hover:bg-elevated font-medium text-sm">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Elena Rossi
+                        </a>
+                        <a href="#"
+                            class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#8a8a8a] hover:bg-elevated font-medium text-sm">
+                            <span class="w-2 h-2 rounded-full bg-[#555558]"></span> Marcus Chen
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Chat -->
+            <div class="flex-1 flex flex-col bg-light">
+                <div class="h-16 border-b border-[rgba(255,255,255,0.07)] flex justify-between items-center px-6 shrink-0 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#555558] text-xl font-medium">#</span>
+                        <h2 class="font-bold text-lg text-[#f0f0ee]">project-horizon</h2>
+                    </div>
+                    <div class="flex items-center gap-4 text-[#555558]">
+                        <button class="hover:text-secondary"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        <button class="hover:text-secondary"><i class="fa-solid fa-user-group"></i> 4</button>
+                    </div>
+                </div>
+
+                <!-- Chat History -->
+                <div class="flex-1 overflow-y-auto p-6 space-y-6 flex flex-col justify-end">
+
+                    <div class="flex gap-4">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80"
+                            alt="Julian" class="w-10 h-10 rounded-full object-cover shrink-0">
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-1">
+                                <span class="font-bold text-[#f0f0ee]">Julian Vane</span>
+                                <span class="text-xs text-[#555558]">10:15 AM</span>
+                            </div>
+                            <p class="text-sm text-[#8a8a8a] mb-2">Hey team, just uploaded the V2 render for the Horizon
+                                logo reveal to the client portal. Waiting on Sophia's feedback.</p>
+                            <div class="flex gap-2 text-xs">
+                                <span
+                                    class="bg-light border border-[rgba(255,255,255,0.07)] px-2 py-1 rounded-full cursor-pointer hover:bg-elevated">🚀
+                                    1</span>
+                                <span
+                                    class="bg-light border border-[rgba(255,255,255,0.07)] px-2 py-1 rounded-full cursor-pointer hover:bg-elevated">👀
+                                    2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-elevated shrink-0 flex items-center justify-center text-[#555558]">
+                            <i class="fa-solid fa-user"></i></div>
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-1">
+                                <span class="font-bold text-[#f0f0ee]">Elena Rossi</span>
+                                <span class="text-xs text-[#555558]">10:22 AM</span>
+                            </div>
+                            <p class="text-sm text-[#8a8a8a]">Looks killer David. Did we finalize the hover states on
+                                the typography guidelines page?</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-secondary/20 text-secondary border border-secondary/30 shrink-0 flex items-center justify-center font-bold text-sm">
+                            DB</div>
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-1">
+                                <span class="font-bold text-[#f0f0ee]">David Bo (You)</span>
+                                <span class="text-xs text-[#555558]">10:30 AM</span>
+                            </div>
+                            <p class="text-sm text-[#8a8a8a]">Thanks! And yes Elena, Marcus pushed the hover updates to
+                                staging last night.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80"
+                            alt="Julian" class="w-10 h-10 rounded-full object-cover shrink-0">
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-1">
+                                <span class="font-bold text-[#f0f0ee]">Julian Vane</span>
+                                <span class="text-xs text-[#555558]">Just Now</span>
+                            </div>
+                            <p class="text-sm text-[#8a8a8a]">@David Sophia just commented. "Can we adjust the end
+                                timing slightly? It feels just a bit too fast before looping back." - She wants 1.5s
+                                added to the hold.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Input -->
+                <div class="p-4 border-t border-[rgba(255,255,255,0.07)] shrink-0 bg-dark">
+                    <div
+                        class="bg-light border text-sm border-[rgba(255,255,255,0.07)] rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-secondary/50 focus-within:border-secondary transition-all">
+                        <textarea rows="2" placeholder="Message #project-horizon..."
+                            class="w-full px-4 py-3 border-none focus:ring-0 resize-none text-[#8a8a8a]"></textarea>
+                        <div class="flex justify-between items-center px-3 pb-2 bg-dark border-t border-[rgba(255,255,255,0.07)]">
+                            <div class="flex gap-1 text-[#555558]">
+                                <button
+                                    class="w-8 h-8 flex items-center justify-center hover:bg-elevated rounded transition-colors"><i
+                                        class="fa-solid fa-plus text-xs"></i></button>
+                                <button
+                                    class="w-8 h-8 flex items-center justify-center hover:bg-elevated rounded transition-colors"><i
+                                        class="fa-solid fa-at text-xs"></i></button>
+                                <button
+                                    class="w-8 h-8 flex items-center justify-center hover:bg-elevated rounded transition-colors"><i
+                                        class="fa-regular fa-face-smile text-xs"></i></button>
+                            </div>
+                            <button
+                                class="bg-secondary hover:bg-secondary/90 text-[#f0f0ee] px-4 py-1.5 rounded-lg font-bold shadow-sm transition-colors text-xs flex items-center gap-2">Send
+                                <i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-client.js"></script>
+<script src="../js/portal-auth.js"></script>
+<script src="../js/portal-db.js"></script>
+<script src="../js/supabase.js"></script>
+<script>
+    const TEAM_REPLY_MARKER = '\n\n[TEAM_REPLY]\n';
+
+    function escapeHtml(value) {
+        return String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function splitMessageContent(raw) {
+        const text = String(raw || '');
+        if (text.includes(TEAM_REPLY_MARKER)) {
+            const parts = text.split(TEAM_REPLY_MARKER);
+            return { client: parts[0] || '', reply: parts.slice(1).join(TEAM_REPLY_MARKER) || '' };
+        }
+        if (text.includes('\n\n--- Team Reply ---\n')) {
+            const legacy = text.split('\n\n--- Team Reply ---\n');
+            return { client: legacy[0] || '', reply: legacy.slice(1).join('\n\n--- Team Reply ---\n') || '' };
+        }
+        return { client: text, reply: '' };
+    }
+
+    function toReplyMessage(existingMessage, replyText) {
+        const parsed = splitMessageContent(existingMessage);
+        return (parsed.client || existingMessage || '') + TEAM_REPLY_MARKER + replyText;
+    }
+
+    ZenithPortalAuth.ready().then(async () => {
+        if (!ZenithPortalAuth.isStaffLoggedIn()) {
+            window.location.replace('login.html');
+            return;
+        }
+
+        const listPanel = document.querySelector('.w-64.border-r.border-[rgba(255,255,255,0.07)] .p-4.border-b.border-[rgba(255,255,255,0.07)]');
+        const chatHistory = document.querySelector('.flex-1.overflow-y-auto.p-6.space-y-6.flex.flex-col.justify-end');
+        const titleEl = document.querySelector('.h-16 h2.font-bold.text-lg.text-[#f0f0ee]');
+        const inputEl = document.querySelector('textarea[rows="2"]');
+        const sendBtn = Array.from(document.querySelectorAll('button')).find((b) => /\bSend\b/.test((b.textContent || '').trim()));
+        if (!listPanel || !chatHistory || !titleEl || !inputEl || !sendBtn) return;
+
+        listPanel.innerHTML = `
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-[#f0f0ee]">Client Inbox</h3>
+                <span id="staff-unread-count" class="bg-rose-500 text-[#f0f0ee] text-[10px] px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <div id="staff-thread-list" class="space-y-2"></div>
+        `;
+
+        const threadListEl = document.getElementById('staff-thread-list');
+        const unreadCountEl = document.getElementById('staff-unread-count');
+
+        let threads = [];
+        let activeThreadId = null;
+
+        function getThreadById(id) {
+            return threads.find((t) => String(t.id) === String(id)) || null;
+        }
+
+        function renderThreadList() {
+            const unread = threads.filter((t) => t.status === 'unread').length;
+            unreadCountEl.textContent = String(unread);
+            if (!threads.length) {
+                threadListEl.innerHTML = '<div class="text-sm text-[#555558] p-2">No messages found.</div>';
+                return;
+            }
+            threadListEl.innerHTML = threads.map((row) => {
+                const isActive = String(activeThreadId) === String(row.id);
+                const isUnread = row.status === 'unread';
+                const cls = isActive ? 'bg-secondary/10 border-secondary text-[#f0f0ee]' : (isUnread ? 'bg-rose-500/10 border-rose-500/30 text-[#f0f0ee]' : 'bg-light border-[rgba(255,255,255,0.07)] text-[#8a8a8a]');
+                return `
+                    <button data-thread-id="${row.id}" class="w-full text-left px-3 py-2 rounded-lg border ${cls}">
+                        <div class="text-sm font-bold">${escapeHtml(row.name || row.email || 'Client')}</div>
+                        <div class="text-xs text-[#555558] truncate">${escapeHtml(row.subject || 'Message')}</div>
+                        <div class="text-[10px] text-[#555558] mt-1">${escapeHtml(row.source || 'message')}</div>
+                    </button>
+                `;
+            }).join('');
+            threadListEl.querySelectorAll('[data-thread-id]').forEach((btn) => {
+                btn.addEventListener('click', () => openThread(btn.dataset.threadId));
+            });
+        }
+
+        function renderConversation(row) {
+            if (!row) {
+                chatHistory.innerHTML = '<div class="text-sm text-[#555558]">Select a message from the inbox.</div>';
+                titleEl.textContent = 'Client Inbox';
+                return;
+            }
+
+            const parsed = splitMessageContent(row.message || '');
+            const timeLabel = row.created_at ? new Date(row.created_at).toLocaleString() : '';
+            titleEl.textContent = row.subject || 'Client Message';
+
+            let html = `
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 rounded-full bg-elevated shrink-0 flex items-center justify-center text-[#555558]">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2 mb-1">
+                            <span class="font-bold text-[#f0f0ee]">${escapeHtml(row.name || row.email || 'Client')}</span>
+                            <span class="text-xs text-[#555558]">${escapeHtml(timeLabel)}</span>
+                        </div>
+                        <p class="text-sm text-[#8a8a8a]">${escapeHtml(parsed.client || '').replace(/\n/g, '<br>')}</p>
+                    </div>
+                </div>
+            `;
+
+            if (parsed.reply) {
+                html += `
+                    <div class="flex gap-4 justify-end">
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-1 justify-end">
+                                <span class="text-xs text-[#555558]">Replied</span>
+                                <span class="font-bold text-[#f0f0ee]">Team</span>
+                            </div>
+                            <p class="text-sm text-[#8a8a8a] bg-secondary/10 border border-secondary/30 rounded-lg p-3">${escapeHtml(parsed.reply).replace(/\n/g, '<br>')}</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-secondary/20 text-secondary border border-secondary/30 shrink-0 flex items-center justify-center font-bold text-sm">T</div>
+                    </div>
+                `;
+            }
+
+            chatHistory.innerHTML = html;
+            chatHistory.scrollTo({ top: chatHistory.scrollHeight, behavior: 'auto' });
+        }
+
+        async function refreshThreads() {
+            threadListEl.innerHTML = Array.from({ length: 5 }).map(() => '<div class="animate-pulse h-14 rounded-lg bg-light border border-[rgba(255,255,255,0.07)]"></div>').join('');
+            const { data, error } = await _supabase
+                .from('messages')
+                .select('id,name,email,subject,message,status,source,created_at')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                threadListEl.innerHTML = '<div class="text-sm text-red-500 p-2">Failed to load messages.</div>';
+                return;
+            }
+
+            threads = Array.isArray(data) ? data : [];
+            renderThreadList();
+
+            if (activeThreadId) {
+                const active = getThreadById(activeThreadId);
+                if (active) renderConversation(active);
+            } else if (threads.length) {
+                await openThread(threads[0].id);
+            } else {
+                renderConversation(null);
+            }
+        }
+
+        async function openThread(id) {
+            activeThreadId = id;
+            let row = getThreadById(id);
+            if (!row) return;
+
+            if (row.status === 'unread') {
+                const { data: updated, error } = await _supabase
+                    .from('messages')
+                    .update({ status: 'read' })
+                    .eq('id', id)
+                    .select('id,name,email,subject,message,status,source,created_at')
+                    .single();
+                if (!error && updated) row = updated;
+            }
+
+            const idx = threads.findIndex((t) => String(t.id) === String(id));
+            if (idx > -1) threads[idx] = row;
+            renderThreadList();
+            renderConversation(row);
+        }
+
+        async function sendReply() {
+            const text = inputEl.value.trim();
+            if (!text || !activeThreadId) return;
+            const row = getThreadById(activeThreadId);
+            if (!row) return;
+
+            const nextMessage = toReplyMessage(row.message || '', text);
+            const { data: updated, error } = await _supabase
+                .from('messages')
+                .update({ message: nextMessage, status: 'replied' })
+                .eq('id', activeThreadId)
+                .select('id,name,email,subject,message,status,source,created_at')
+                .single();
+
+            if (error) {
+                alert('Failed to send reply. Please try again.');
+                return;
+            }
+
+            inputEl.value = '';
+            const idx = threads.findIndex((t) => String(t.id) === String(activeThreadId));
+            if (idx > -1 && updated) threads[idx] = updated;
+            renderThreadList();
+            renderConversation(updated || row);
+        }
+
+        sendBtn.addEventListener('click', sendReply);
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendReply();
+            }
+        });
+
+        await refreshThreads();
+    });
+</script>
+</body>
+
+</html>
+
+
+
+
+
+
+

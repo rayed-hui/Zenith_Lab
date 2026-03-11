@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Lab | Let's Talk Pricing</title>
+    <!-- CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], space: ['Space Grotesk', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { opacity: 1 !important; visibility: visible !important; }
+        .reveal-up { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+
+<body class="bg-dark text-[#f0f0ee] font-inter antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar"
+        class="fixed top-0 w-full z-[9999] bg-light/80 backdrop-blur-md border-b border-primary/10 py-4 transition-all duration-400">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-accent-gradient rounded flex items-center justify-center text-[#f0f0ee]">
+                    <i class="fa-solid fa-cube text-xl"></i>
+                </div>
+                <span class="font-syne font-bold text-2xl tracking-tight">Zenith Lab</span>
+            </a>
+
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="index.html" class="nav-link font-medium text-sm hover:text-primary transition-colors">Home</a>
+                <a href="portfolio.html"
+                    class="nav-link font-medium text-sm hover:text-primary transition-colors">Work</a>
+                <a href="store.html" class="nav-link font-medium text-sm hover:text-primary transition-colors">Store</a>
+                <a href="pricing.html"
+                    class="nav-link active font-medium text-sm hover:text-primary transition-colors">Pricing</a>
+                <a href="contact.html"
+                    class="nav-link font-medium text-sm hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="pt-40 pb-20 px-6 bg-light border-b border-[rgba(255,255,255,0.07)] text-center">
+        <div class="max-w-4xl mx-auto reveal-up">
+            <h1 class="text-5xl md:text-7xl font-syne font-black text-[#f0f0ee] mb-6">Invest in Excellence</h1>
+            <p class="text-xl text-[#8a8a8a]">Transparent pricing for premium creative services. No hidden fees, just
+                award-winning results and a team dedicated to your vision.</p>
+        </div>
+    </header>
+
+    <main class="py-24 max-w-7xl mx-auto px-6">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch data-stagger mb-32">
+            <!-- Starter -->
+            <div
+                class="flex flex-col bg-light p-10 rounded-[2rem] border border-[rgba(255,255,255,0.07)] hover:border-primary/30 transition-all hover:shadow-xl">
+                <div class="mb-8">
+                    <h3 class="font-bold uppercase tracking-widest text-xs text-[#555558] mb-2">Essential</h3>
+                    <h4 class="text-3xl font-syne font-bold mb-4">Starter</h4>
+                    <p class="text-sm text-[#555558] min-h-[40px]">Perfect for boutique brands needing a sharp visual
+                        refresh.</p>
+                </div>
+                <div class="mb-8 border-b border-[rgba(255,255,255,0.07)] pb-8">
+                    <p class="text-5xl font-black text-[#f0f0ee]">$499 <span
+                            class="text-lg font-normal text-[#555558]">/project</span></p>
+                </div>
+                <ul class="text-left space-y-4 mb-8 flex-grow text-sm font-medium text-[#8a8a8a]">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i> Brand
+                        Identity Guide</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        Primary Logo Design</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        Typography & Color Palette</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i> 3
+                        Design Revisions</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i> 2 Week
+                        Delivery</li>
+                </ul>
+                <a href="contact.html"
+                    class="btn-outline block w-full py-4 text-center rounded-xl font-bold">Inquire</a>
+            </div>
+
+            <!-- Pro -->
+            <div
+                class="flex flex-col bg-dark text-[#f0f0ee] p-10 rounded-[2rem] border border-[rgba(255,255,255,0.07)] relative shadow-2xl scale-105 z-10">
+                <div
+                    class="absolute top-0 inset-x-0 mx-auto w-max -translate-y-1/2 bg-accent-gradient text-[#f0f0ee] text-[11px] uppercase tracking-widest font-black px-6 py-2 rounded-full shadow-lg">
+                    Most Popular</div>
+
+                <div class="mb-8">
+                    <h3 class="font-bold uppercase tracking-widest text-xs text-primary mb-2">Growth</h3>
+                    <h4 class="text-3xl font-syne font-bold mb-4">Pro Plan</h4>
+                    <p class="text-sm text-[#555558] min-h-[40px]">Comprehensive creative suite for established
+                        companies.</p>
+                </div>
+                <div class="mb-8 border-b border-[rgba(255,255,255,0.07)] pb-8">
+                    <p class="text-5xl font-black">$1,499 <span
+                            class="text-lg font-normal text-[#555558]">/project</span></p>
+                </div>
+                <ul class="text-left space-y-4 mb-8 flex-grow text-sm font-medium text-[#8a8a8a]">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-secondary mt-1"></i> Full
+                        Branding Suite</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-secondary mt-1"></i>
+                        Premium UI/UX Design (Up to 10 pages)</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-secondary mt-1"></i>
+                        Custom WebGL/3D Hero Section</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-secondary mt-1"></i>
+                        Custom Motion Graphics</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-secondary mt-1"></i>
+                        Unlimited Revisions</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-secondary mt-1"></i> 4-6
+                        Week Delivery</li>
+                </ul>
+                <a href="contact.html"
+                    class="btn-primary block w-full py-4 text-center rounded-xl font-bold hover:shadow-2xl">Start Pro
+                    Project</a>
+            </div>
+
+            <!-- Studio -->
+            <div
+                class="flex flex-col bg-light p-10 rounded-[2rem] border border-[rgba(255,255,255,0.07)] hover:border-primary/30 transition-all hover:shadow-xl">
+                <div class="mb-8">
+                    <h3 class="font-bold uppercase tracking-widest text-xs text-[#555558] mb-2">Enterprise</h3>
+                    <h4 class="text-3xl font-syne font-bold mb-4">Studio</h4>
+                    <p class="text-sm text-[#555558] min-h-[40px]">Retainer and large-scale custom application
+                        development.</p>
+                </div>
+                <div class="mb-8 border-b border-[rgba(255,255,255,0.07)] pb-8">
+                    <p class="text-5xl font-black text-[#f0f0ee]">Custom <span
+                            class="text-lg font-normal text-[#555558]">pricing</span></p>
+                </div>
+                <ul class="text-left space-y-4 mb-8 flex-grow text-sm font-medium text-[#8a8a8a]">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        Dedicated Art Director</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i> Full
+                        Stack Development</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        Enterprise Grade Infrastructure</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i> 24/7
+                        Priority Support & SLA</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        Monthly Strategy Workshops</li>
+                </ul>
+                <a href="contact.html" class="btn-outline block w-full py-4 text-center rounded-xl font-bold">Let's
+                    Talk</a>
+            </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="bg-primary/10 border border-primary/20 rounded-3xl p-12 text-center reveal-up">
+            <h3 class="text-3xl font-syne font-bold mb-4">Not sure what you need?</h3>
+            <p class="text-[#8a8a8a] mb-8 max-w-xl mx-auto">We offer free discovery calls to understand your business
+                objectives and recommend the best creative pathway forward.</p>
+            <a href="contact.html" class="btn-primary inline-block px-10 py-4 rounded-full font-bold">Book a Free
+                Call</a>
+        </div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/transitions.js"></script>
+    <script src="js/chat.js"></script>
+
+    <!-- Chat Widget HTML -->
+    <div id="chat-widget-btn" style="position:fixed;bottom:32px;right:32px;z-index:9999;width:56px;height:56px;background:linear-gradient(135deg,#6C3BFF,#00C2FF);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 32px rgba(108,59,255,0.4);">
+      <i class="fa-solid fa-comment" style="color:var(--text-primary);font-size:22px;"></i>
+      <span id="chat-badge" style="display:none;position:absolute;top:-4px;right:-4px;background:red;color:var(--text-primary);border-radius:50%;width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;">1</span>
+    </div>
+    <div id="chat-widget-panel" style="display:none;position:fixed;bottom:100px;right:32px;z-index:9999;width:340px;height:480px;background:var(--bg-secondary);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.25);flex-direction:column;overflow:hidden;">
+      <div style="background:linear-gradient(135deg,#6C3BFF,#00C2FF);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:var(--text-primary);font-weight:700;font-size:15px;">Chat with Zenith Lab</span>
+        <button id="chat-close-btn" style="background:none;border:none;color:var(--text-primary);font-size:20px;cursor:pointer;">x</button>
+      </div>
+      <div id="chat-messages" style="flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;"></div>
+      <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;">
+        <input id="chat-input" placeholder="Type a message..." style="flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:999px;outline:none;font-size:14px;background:var(--bg-elevated);color:var(--text-primary);">
+        <button id="chat-send" style="background:linear-gradient(135deg,#6C3BFF,#00C2FF);color:var(--text-primary);border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:16px;">&#10148;</button>
+      </div>
+    </div>
+</body>
+
+</html>
+
+
+
+
+

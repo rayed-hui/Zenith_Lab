@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Lab | Premium Store</title>
+    <!-- CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24', accent: '#FF2A5F' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], space: ['Space Grotesk', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .reveal-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-[#f0f0ee] font-inter antialiased overflow-x-hidden selection:bg-primary selection:text-[#f0f0ee]">
+
+    <!-- Unique Dark Navbar -->
+    <nav
+        class="fixed top-0 w-full z-[9999] bg-dark/80 backdrop-blur-md border-b border-[rgba(255,255,255,0.07)] py-4 transition-all duration-400">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 bg-accent-gradient rounded flex items-center justify-center text-[#f0f0ee] scale-95 group-hover:scale-100 group-hover:rotate-6 transition-transform">
+                    <i class="fa-solid fa-cube text-xl"></i>
+                </div>
+                <span class="font-syne font-bold text-2xl tracking-tight">Zenith <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Premium</span></span>
+            </a>
+
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="store.html"
+                    class="nav-link text-[#8a8a8a] hover:text-[#f0f0ee] font-medium text-sm transition-colors">Standard
+                    Store</a>
+                <a href="#"
+                    class="nav-link text-[#f0f0ee] font-medium text-sm transition-colors border-b border-primary">Exclusive
+                    Access</a>
+                <button id="cart-toggle"
+                    class="relative text-xl text-[#8a8a8a] hover:text-[#f0f0ee] transition-colors group">
+                    <i class="fa-solid fa-gem group-hover:text-secondary transition-colors"></i>
+                    <span id="cart-badge"
+                        class="absolute -top-1 -right-2 bg-secondary text-[#f0f0ee] text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-[0_0_10px_rgba(0,194,255,0.5)]">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Super Premium Hero -->
+    <header class="relative pt-40 pb-32 px-6 flex items-center justify-center min-h-[90vh] overflow-hidden">
+
+        <!-- Abstract glowing background -->
+        <div
+            class="absolute inset-x-0 top-0 h-full flex justify-center items-center pointer-events-none opacity-40 mix-blend-screen">
+            <div
+                class="w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] rounded-full bg-gradient-to-tr from-primary via-secondary to-accent blur-[120px] animate-pulse-slow">
+            </div>
+        </div>
+
+        <!-- Grid lines overlay -->
+        <div
+            class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCI+CjxyZWN0IHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgZmlsbD0ibm9uZSI+PC9yZWN0Pgo8cGF0aCBkPSJNNjAgMEwwIDBaTTAgNjBMNjAgNjBaIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wMykiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSI+PC9wYXRoPgo8L3N2Zz4=')] opacity-20 pointer-events-none">
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center reveal-up">
+            <span
+                class="inline-block px-4 py-1.5 bg-light/10 border border-[rgba(255,255,255,0.07)] rounded-full text-xs font-bold uppercase tracking-[0.2em] mb-8 backdrop-blur text-[#f0f0ee]">Curated
+                Masterpieces</span>
+            <h1
+                class="text-6xl md:text-8xl font-syne font-black mb-6 leading-[1.1] text-transparent bg-clip-text bg-gradient-to-b from-[#f0f0ee] to-[#f0f0ee]/60">
+                The Vault
+            </h1>
+            <p class="text-xl md:text-2xl text-[#555558] max-w-3xl mx-auto mb-10 font-space leading-relaxed">Highly
+                exclusive, limited-edition digital assets and complete project clones used in award-winning sites.</p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#premium-assets"
+                    class="bg-light text-[#f0f0ee] hover:bg-elevated px-10 py-4 rounded-full font-bold transition-all shadow-[0_0_30px_rgba(255,255,255,0.3)]">Explore
+                    The Vault</a>
+                <a href="store.html"
+                    class="bg-light/5 border border-[rgba(255,255,255,0.07)] hover:bg-light/10 px-10 py-4 rounded-full font-bold transition-all backdrop-blur">View
+                    Standard Kits</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="premium-assets" class="py-32 relative z-20">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex justify-between items-end mb-16 border-b border-[rgba(255,255,255,0.07)] pb-8 reveal-up">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-syne font-bold">Limited Editions</h2>
+                    <p class="text-[#555558] mt-2">Only 100 licenses available per item. Never discounted.</p>
+                </div>
+            </div>
+
+            <!-- Premium Product Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 data-stagger">
+
+                <!-- Product 1 -->
+                <div class="group relative" data-product-id="aether-framework"
+                    data-product-name="Aether React Framework" data-product-price="495"
+                    data-product-category="Framework">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-3xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200">
+                    </div>
+                    <div
+                        class="relative bg-[#18181c] border border-[rgba(255,255,255,0.07)] rounded-3xl p-8 h-full flex flex-col justify-between overflow-hidden">
+
+                        <div
+                            class="absolute top-6 right-6 bg-red-500/10 border border-red-500/20 text-red-400 font-bold text-xs uppercase tracking-widest px-3 py-1.5 rounded-full z-10 flex items-center gap-2 backdrop-blur">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> 12 Left
+                        </div>
+
+                        <div
+                            class="relative h-80 bg-dark/50 rounded-2xl mb-8 overflow-hidden group-hover:shadow-[0_0_50px_rgba(108,59,255,0.2)] transition-shadow">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80"
+                                alt="Tech Site"
+                                class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3
+                                        class="text-3xl font-syne font-bold mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#f0f0ee] group-hover:to-[#f0f0ee]/50 transition-all">
+                                        Aether React Framework</h3>
+                                    <p class="text-[#555558] font-space mb-4 max-w-md">Our internal proprietary animation
+                                        framework built on top of GSAP and Three.js.</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <p class="text-3xl font-black text-[#f0f0ee]">$495</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <button
+                                    class="add-to-cart btn-primary flex-1 py-4 rounded-xl font-bold uppercase tracking-widest text-sm shadow-[0_0_20px_rgba(108,59,255,0.4)] hover:shadow-[0_0_30px_rgba(108,59,255,0.6)]">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group relative" data-product-id="holo-masterkit"
+                    data-product-name="Holographic 3D Masterkit" data-product-price="299"
+                    data-product-category="3D Pack">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-secondary to-accent rounded-3xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200">
+                    </div>
+                    <div
+                        class="relative bg-[#18181c] border border-[rgba(255,255,255,0.07)] rounded-3xl p-8 h-full flex flex-col justify-between overflow-hidden">
+
+                        <div
+                            class="absolute top-6 right-6 bg-light/10 border border-[rgba(255,255,255,0.07)] text-[#8a8a8a] font-bold text-xs uppercase tracking-widest px-3 py-1.5 rounded-full z-10 flex items-center gap-2 backdrop-blur">
+                            48 Left
+                        </div>
+
+                        <div
+                            class="relative h-80 bg-dark/50 rounded-2xl mb-8 overflow-hidden group-hover:shadow-[0_0_50px_rgba(0,194,255,0.2)] transition-shadow">
+                            <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1200&q=80"
+                                alt="3D Pack"
+                                class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 mix-blend-screen">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3
+                                        class="text-3xl font-syne font-bold mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#f0f0ee] group-hover:to-[#f0f0ee]/50 transition-all">
+                                        Holographic 3D Masterkit</h3>
+                                    <p class="text-[#555558] font-space mb-4 max-w-md">120+ fully rigged, high-poly 3D
+                                        models with holographic generative shaders.</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <p class="text-3xl font-black text-[#f0f0ee]">$299</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <button
+                                    class="add-to-cart btn-primary flex-1 py-4 rounded-xl font-bold uppercase tracking-widest text-sm shadow-[0_0_20px_rgba(0,194,255,0.4)] hover:shadow-[0_0_30px_rgba(0,194,255,0.6)]">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#111114] border-t border-[rgba(255,255,255,0.07)] py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center text-[#555558] text-sm font-space">
+            <p>&copy; 2024 Zenith Lab. Premium Vault Assets. For enterprise licensing, <a href="contact.html"
+                    class="text-[#f0f0ee] hover:text-primary transition-colors underline">contact us</a>.</p>
+        </div>
+    </footer>
+
+    <div id="cart-overlay"
+        class="fixed inset-0 bg-dark/80 backdrop-blur-sm z-[9999] opacity-0 pointer-events-none transition-opacity duration-500">
+    </div>
+
+    <aside id="side-cart"
+        class="fixed inset-y-0 right-0 w-full md:w-[28rem] bg-[#111114] border-l border-[rgba(255,255,255,0.07)] shadow-2xl z-[10000] transform translate-x-full transition-transform duration-500 flex flex-col">
+        <div
+            class="p-6 border-b border-[rgba(255,255,255,0.07)] flex justify-between items-center bg-[#111114] z-10 shadow-sm relative">
+            <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-primary to-secondary"></div>
+            <h2 class="text-xl font-syne font-bold text-[#f0f0ee] flex items-center gap-2"><i
+                    class="fa-solid fa-gem text-secondary"></i> Premium Vault</h2>
+            <button id="close-cart" class="text-[#555558] hover:text-[#f0f0ee] transition-colors"><i
+                    class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+        <div class="p-6 border-t border-[rgba(255,255,255,0.07)] bg-[#111114] space-y-3">
+            <div class="flex justify-between text-sm font-semibold text-[#555558]">
+                <span>Total (USD)</span>
+                <span id="cart-total-usd">$0.00</span>
+            </div>
+            <div class="flex justify-between text-sm font-semibold text-[#555558] pb-4 border-b border-[rgba(255,255,255,0.07)]">
+                <span>Total (BDT)</span>
+                <span id="cart-total-bdt">BDT 0</span>
+            </div>
+            <button id="checkout-trigger"
+                class="w-full bg-light text-[#f0f0ee] py-4 rounded-xl font-bold hover:bg-elevated transition-all flex items-center justify-center gap-2">
+                Secure Checkout <i class="fa-solid fa-lock text-[#555558]"></i>
+            </button>
+        </div>
+    </aside>
+
+    <div id="checkout-modal" class="fixed inset-0 z-[10050] hidden items-center justify-center">
+        <div class="absolute inset-0 bg-dark/90 backdrop-blur-md"></div>
+        <div
+            class="relative w-[min(94vw,54rem)] max-h-[90vh] overflow-y-auto bg-[#18181c] rounded-3xl shadow-2xl border border-[rgba(255,255,255,0.07)] text-[#f0f0ee]">
+            <div class="p-6 border-b border-[rgba(255,255,255,0.07)] flex justify-between items-center sticky top-0 bg-[#18181c] z-10">
+                <h3 class="font-syne font-bold text-2xl">Vault Checkout</h3>
+                <button id="checkout-close" class="text-[#555558] hover:text-[#f0f0ee]"><i
+                        class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="px-6 pt-4 pb-2 flex justify-center gap-2">
+                <span data-step-dot="1"
+                    class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(108,59,255,0.5)]"></span>
+                <span data-step-dot="2" class="w-2.5 h-2.5 rounded-full bg-light/10"></span>
+                <span data-step-dot="3" class="w-2.5 h-2.5 rounded-full bg-light/10"></span>
+                <span data-step-dot="4" class="w-2.5 h-2.5 rounded-full bg-light/10"></span>
+            </div>
+            <div class="p-6 md:p-8">
+                <section id="checkout-step-summary">
+                    <h4 class="text-xl font-bold mb-5">Step 1: Order Summary</h4>
+                    <div id="checkout-summary-items" class="space-y-4"></div>
+                    <div id="checkout-summary-totals"></div>
+                </section>
+                <section id="checkout-step-method" class="hidden">
+                    <h4 class="text-xl font-bold mb-5">Step 2: Payment Method</h4>
+                    <div id="payment-method-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </section>
+                <section id="checkout-step-details" class="hidden">
+                    <h4 class="text-xl font-bold mb-5">Step 3: Payment Details</h4>
+                    <p class="text-sm text-[#555558] mb-4">Secure encrypted connection established.</p>
+                    <div id="payment-fields" class="space-y-4"></div>
+                </section>
+                <section id="checkout-step-done" class="hidden text-center py-8">
+                    <div
+                        class="w-24 h-24 rounded-full bg-secondary/20 border border-secondary/40 text-secondary flex items-center justify-center text-4xl mx-auto mb-6 shadow-[0_0_30px_rgba(0,194,255,0.2)]">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h4 class="text-3xl font-syne font-bold">Transaction Complete</h4>
+                    <p class="text-[#555558] mt-3">Your license keys have been generated.</p>
+                    <p class="text-sm text-[#555558] mt-4">Order ID: <strong id="order-id" class="text-[#f0f0ee]"></strong>
+                    </p>
+                    <button id="checkout-restart"
+                        class="mt-8 px-8 py-3 bg-light/5 border border-[rgba(255,255,255,0.07)] rounded-xl font-bold hover:bg-light/10 transition-all">Go
+                        Back</button>
+                </section>
+            </div>
+            <div class="p-6 border-t border-[rgba(255,255,255,0.07)] flex items-center justify-between bg-light/[0.02]">
+                <button id="checkout-back" class="px-5 py-2 text-[#555558] font-bold text-sm hidden">Back</button>
+                <div class="ml-auto flex gap-3">
+                    <button id="checkout-next"
+                        class="bg-primary text-[#f0f0ee] px-8 py-2.5 rounded-lg font-bold text-sm shadow-lg shadow-primary/20">Next
+                        Step</button>
+                    <button id="checkout-finish"
+                        class="bg-light text-[#f0f0ee] px-8 py-2.5 rounded-lg font-bold text-sm hidden">Finalize
+                        Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/portal-db.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/transitions.js"></script>
+    <script src="js/chat.js"></script>
+
+    <script>
+        // Refresh animations
+        if (typeof gsap !== 'undefined') {
+            gsap.from(".reveal-up", {
+                y: 30, opacity: 0, duration: 1.2, ease: "power4.out", stagger: 0.15,
+                scrollTrigger: { trigger: "header", start: "top 80%" }
+            });
+            gsap.from(".data-stagger > div", {
+                y: 40, opacity: 0, duration: 1, ease: "power2.out", stagger: 0.2,
+                scrollTrigger: { trigger: ".data-stagger", start: "top 75%" }
+            });
+        }
+    </script>
+</body>
+
+</html>
+
+
+
+
+
+

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Lab | Asset Store</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], space: ['Space Grotesk', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { opacity: 1 !important; visibility: visible !important; }
+        .reveal-up { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+
+<body class="bg-dark text-[#f0f0ee] font-inter antialiased overflow-x-hidden">
+    <nav class="fixed top-0 w-full z-[9999] bg-light/80 backdrop-blur-md border-b border-primary/10 py-4 transition-all duration-400">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-accent-gradient rounded flex items-center justify-center text-[#f0f0ee]">
+                    <i class="fa-solid fa-cube text-xl"></i>
+                </div>
+                <span class="font-syne font-bold text-2xl tracking-tight">Zenith Lab</span>
+            </a>
+
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="index.html" class="nav-link font-medium text-sm hover:text-primary transition-colors">Home</a>
+                <a href="portfolio.html" class="nav-link font-medium text-sm hover:text-primary transition-colors">Work</a>
+                <a href="store.html" class="nav-link active font-medium text-sm hover:text-primary transition-colors">Store</a>
+                <a href="pricing.html" class="nav-link font-medium text-sm hover:text-primary transition-colors">Pricing</a>
+                <a href="contact.html" class="nav-link font-medium text-sm hover:text-primary transition-colors">Contact</a>
+            </div>
+
+            <button id="cart-toggle" class="relative text-[#8a8a8a] hover:text-primary transition-colors text-xl">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-badge" class="absolute -top-2 -right-2 bg-primary text-[#f0f0ee] text-[10px] font-bold min-w-4 h-4 px-1 rounded-full flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 px-6 bg-light border-b border-[rgba(255,255,255,0.07)]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end reveal-up">
+            <div>
+                <h1 class="text-5xl md:text-7xl font-syne font-black text-[#f0f0ee] mb-4">Premium Assets</h1>
+                <p class="text-xl text-[#8a8a8a] max-w-xl">Production-ready 3D models, UI kits, and motion templates crafted for launch-ready products.</p>
+            </div>
+            <div class="text-right mt-8 md:mt-0">
+                <p class="text-sm uppercase tracking-widest text-[#555558] font-bold">Checkout supports</p>
+                <p class="font-semibold text-[#8a8a8a] mt-2">Card, PayPal, bKash, Nagad, Binance Pay, Stripe</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-24 max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 data-stagger">
+            <article class="product-card group bg-light rounded-2xl border border-[rgba(255,255,255,0.07)] overflow-hidden hover:shadow-xl transition-all hover:border-primary/30" data-product-id="neo-ui" data-product-name="Neo-Brutalism UI Kit" data-product-price="49" data-product-category="UI Kit">
+                <div class="relative h-56 bg-light overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80" alt="UI Kit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute top-4 right-4 bg-primary text-[#f0f0ee] font-black px-3 py-1 rounded-full shadow-lg">$49</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-syne font-bold text-xl mb-1 text-[#f0f0ee] group-hover:text-primary transition-colors">Neo-Brutalism UI Kit</h3>
+                    <p class="text-sm text-[#555558] mb-6">100+ production components, responsive dashboard layouts, and design tokens.</p>
+                    <button class="add-to-cart w-full py-3 bg-light text-[#f0f0ee] font-bold border border-[rgba(255,255,255,0.07)] rounded-xl group-hover:bg-primary group-hover:text-[#f0f0ee] group-hover:border-primary transition-all flex justify-center items-center gap-2">
+                        Add to Cart <i class="fa-solid fa-cart-plus"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="product-card group bg-light rounded-2xl border border-[rgba(255,255,255,0.07)] overflow-hidden hover:shadow-xl transition-all hover:border-primary/30" data-product-id="scifi-pack" data-product-name="Abstract Scifi Pack" data-product-price="29" data-product-category="3D Pack">
+                <div class="relative h-56 bg-light overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="3D Pack" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute top-4 right-4 bg-primary text-[#f0f0ee] font-black px-3 py-1 rounded-full shadow-lg">$29</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-syne font-bold text-xl mb-1 text-[#f0f0ee] group-hover:text-primary transition-colors">Abstract Scifi Pack</h3>
+                    <p class="text-sm text-[#555558] mb-6">15 rigged high-poly pieces ready for cinematic renders and trailers.</p>
+                    <button class="add-to-cart w-full py-3 bg-light text-[#f0f0ee] font-bold border border-[rgba(255,255,255,0.07)] rounded-xl group-hover:bg-primary group-hover:text-[#f0f0ee] group-hover:border-primary transition-all flex justify-center items-center gap-2">
+                        Add to Cart <i class="fa-solid fa-cart-plus"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="product-card group bg-light rounded-2xl border border-[rgba(255,255,255,0.07)] overflow-hidden hover:shadow-xl transition-all hover:border-primary/30" data-product-id="arcade-env" data-product-name="Retro Arcade Environment" data-product-price="89" data-product-category="Game Asset">
+                <div class="relative h-56 bg-light overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="Environment" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute top-4 right-4 bg-primary text-[#f0f0ee] font-black px-3 py-1 rounded-full shadow-lg">$89</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-syne font-bold text-xl mb-1 text-[#f0f0ee] group-hover:text-primary transition-colors">Retro Arcade Environment</h3>
+                    <p class="text-sm text-[#555558] mb-6">Modular arcade room with textured props for Unity and Unreal scenes.</p>
+                    <button class="add-to-cart w-full py-3 bg-light text-[#f0f0ee] font-bold border border-[rgba(255,255,255,0.07)] rounded-xl group-hover:bg-primary group-hover:text-[#f0f0ee] group-hover:border-primary transition-all flex justify-center items-center gap-2">
+                        Add to Cart <i class="fa-solid fa-cart-plus"></i>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <div id="cart-overlay" class="fixed inset-0 bg-dark/60 z-[9999] opacity-0 pointer-events-none transition-opacity"></div>
+
+    <aside id="side-cart" class="fixed inset-y-0 right-0 w-full sm:w-[26rem] bg-light shadow-2xl z-[10000] transform translate-x-full transition-transform duration-300 flex flex-col border-l border-[rgba(255,255,255,0.07)]">
+        <div class="p-6 border-b border-[rgba(255,255,255,0.07)] flex justify-between items-center bg-light">
+            <h3 class="font-syne font-bold text-xl">Your Cart</h3>
+            <button id="close-cart" class="text-[#555558] hover:text-[#f0f0ee] transition-colors"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+        <div class="p-6 border-t border-[rgba(255,255,255,0.07)] bg-light space-y-2">
+            <div class="flex justify-between text-sm font-semibold text-[#8a8a8a]">
+                <span>Total (USD)</span>
+                <span id="cart-total-usd">$0.00</span>
+            </div>
+            <div class="flex justify-between text-sm font-semibold text-[#8a8a8a] pb-4 border-b border-[rgba(255,255,255,0.07)]">
+                <span>Total (BDT)</span>
+                <span id="cart-total-bdt">BDT 0</span>
+            </div>
+            <button id="checkout-trigger" class="w-full btn-primary py-3 rounded-xl font-bold">Checkout</button>
+        </div>
+    </aside>
+
+    <div id="checkout-modal" class="fixed inset-0 z-[10050] hidden items-center justify-center">
+        <div class="absolute inset-0 bg-dark/70 backdrop-blur-sm"></div>
+        <div class="relative w-[min(94vw,54rem)] max-h-[90vh] overflow-y-auto bg-light rounded-3xl shadow-2xl border border-[rgba(255,255,255,0.07)]">
+            <div class="p-6 border-b border-[rgba(255,255,255,0.07)] flex justify-between items-center sticky top-0 bg-light z-10">
+                <h3 class="font-syne font-bold text-2xl">Secure Checkout</h3>
+                <button id="checkout-close" class="text-[#555558] hover:text-[#8a8a8a]"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div class="px-6 pt-4 pb-2 flex justify-center gap-2">
+                <span data-step-dot="1" class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                <span data-step-dot="2" class="w-2.5 h-2.5 rounded-full bg-elevated"></span>
+                <span data-step-dot="3" class="w-2.5 h-2.5 rounded-full bg-elevated"></span>
+                <span data-step-dot="4" class="w-2.5 h-2.5 rounded-full bg-elevated"></span>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <section id="checkout-step-summary">
+                    <h4 class="text-xl font-bold text-[#f0f0ee] mb-5">Step 1: Order Summary</h4>
+                    <div id="checkout-summary-items" class="space-y-4"></div>
+                    <div id="checkout-summary-totals"></div>
+                </section>
+
+                <section id="checkout-step-method" class="hidden">
+                    <h4 class="text-xl font-bold text-[#f0f0ee] mb-5">Step 2: Payment Method</h4>
+                    <div id="payment-method-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </section>
+
+                <section id="checkout-step-details" class="hidden">
+                    <h4 class="text-xl font-bold text-[#f0f0ee] mb-5">Step 3: Payment Details</h4>
+                    <p class="text-sm text-[#555558] mb-4">Front-end simulation only. No real transaction is processed.</p>
+                    <div id="payment-fields" class="space-y-2"></div>
+                </section>
+
+                <section id="checkout-step-done" class="hidden text-center py-8">
+                    <div class="relative w-24 h-24 mx-auto mb-6">
+                        <div class="absolute inset-0 rounded-full bg-emerald-100 animate-ping"></div>
+                        <div class="relative w-24 h-24 rounded-full bg-emerald-500 text-[#f0f0ee] flex items-center justify-center text-4xl shadow-lg">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-3xl font-syne font-bold text-[#f0f0ee]">Payment Successful!</h4>
+                    <p class="text-[#8a8a8a] mt-3">Your assets are now ready in the download center.</p>
+                    <p class="text-sm text-[#555558] mt-4">Order ID: <strong id="order-id" class="text-[#f0f0ee]"></strong></p>
+                    <button id="checkout-restart" class="mt-8 btn-outline px-8 py-3 rounded-xl font-bold">Close</button>
+                </section>
+            </div>
+
+            <div class="p-6 border-t border-[rgba(255,255,255,0.07)] flex items-center justify-between bg-dark rounded-b-3xl">
+                <button id="checkout-back" class="btn-outline px-5 py-2 rounded-lg font-bold text-sm hidden">Back</button>
+                <div class="ml-auto flex gap-3">
+                    <button id="checkout-next" class="btn-primary px-6 py-2.5 rounded-lg font-bold text-sm">Next</button>
+                    <button id="checkout-finish" class="btn-primary px-6 py-2.5 rounded-lg font-bold text-sm hidden">Pay Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/portal-db.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/transitions.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>
+
+
+

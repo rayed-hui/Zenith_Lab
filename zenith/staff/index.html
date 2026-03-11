@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal | Zenith Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .reveal-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-dark h-full font-inter text-[#f0f0ee] flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-light text-[#f0f0ee] flex flex-col transition-all duration-300 z-20 flex-shrink-0">
+        <div class="h-20 flex items-center px-6 border-b border-[rgba(255,255,255,0.07)]">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-cube text-secondary text-xl"></i>
+                <span class="font-syne font-bold text-xl">Zenith Internal</span>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+            <p class="px-3 text-xs font-bold text-[#555558] uppercase tracking-widest mb-2 mt-4">Workspace</p>
+            <a href="index.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary/20 text-secondary font-bold"><i
+                    class="fa-solid fa-list-check w-5 text-center"></i> My Tasks</a>
+            <a href="#"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8a8a8a] hover:bg-light/5 hover:text-[#f0f0ee] font-medium transition-colors"><i
+                    class="fa-solid fa-folder-tree w-5 text-center"></i> Active Projects</a>
+            <a href="messages.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8a8a8a] hover:bg-light/5 hover:text-[#f0f0ee] font-medium transition-colors"><i
+                    class="fa-solid fa-comments w-5 text-center"></i> Messages <span
+                    class="ml-auto bg-rose-500 text-[#f0f0ee] text-[10px] px-2 py-0.5 rounded-full">5</span></a>
+
+            <p class="px-3 text-xs font-bold text-[#555558] uppercase tracking-widest mb-2 mt-8">Resources</p>
+            <a href="#"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8a8a8a] hover:bg-light/5 hover:text-[#f0f0ee] font-medium transition-colors"><i
+                    class="fa-solid fa-swatchbook w-5 text-center"></i> Asset Library</a>
+            <a href="#"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8a8a8a] hover:bg-light/5 hover:text-[#f0f0ee] font-medium transition-colors"><i
+                    class="fa-solid fa-book w-5 text-center"></i> Documentation</a>
+        </nav>
+
+        <div class="p-4 border-t border-[rgba(255,255,255,0.07)] bg-elevated">
+            <div class="flex items-center gap-3 px-3 py-2">
+                <div
+                    class="w-8 h-8 rounded bg-secondary/20 text-secondary flex items-center justify-center font-bold text-sm shrink-0">
+                    DB</div>
+                <div class="overflow-hidden">
+                    <p class="text-sm font-bold text-[#f0f0ee] truncate">David Bo</p>
+                    <p class="text-xs text-[#555558] truncate">Motion Designer</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-light">
+        <!-- Top Header -->
+        <header
+            class="h-20 bg-light border-b border-[rgba(255,255,255,0.07)] flex items-center justify-between px-8 z-10 shrink-0 shadow-sm">
+            <h1 class="text-2xl font-syne font-bold text-[#f0f0ee]">Task Board</h1>
+
+            <div class="flex items-center gap-4 text-[#8a8a8a]">
+                <span class="text-sm font-medium mr-4 border-r border-[rgba(255,255,255,0.07)] pr-4">Oct 24, 2024</span>
+                <button class="hover:text-secondary transition-colors"><i
+                        class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="hover:text-secondary transition-colors relative">
+                    <i class="fa-solid fa-bell"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Kanban Board Area -->
+        <main class="flex-1 overflow-x-auto p-6 hidden-scrollbar">
+            <div class="flex gap-6 h-full min-w-max pb-4">
+
+                <!-- Column: To Do -->
+                <div class="w-80 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4 px-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#555558]"></span>
+                            <h3 class="font-bold text-sm text-[#8a8a8a]">TO DO</h3>
+                            <span
+                                class="bg-elevated text-[#8a8a8a] text-xs px-2 py-0.5 rounded-full font-bold">2</span>
+                        </div>
+                        <button class="text-[#555558] hover:text-[#8a8a8a]"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto space-y-3 px-1 pb-1 pr-2">
+                        <!-- Card -->
+                        <div
+                            class="bg-light p-4 rounded-xl shadow-sm border border-[rgba(255,255,255,0.07)] cursor-grab hover:border-secondary transition-colors">
+                            <div class="flex justify-between items-start mb-2">
+                                <span
+                                    class="bg-purple-100 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Internal</span>
+                                <i class="fa-regular fa-clock text-[#555558] text-xs"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-[#f0f0ee] mb-2 leading-tight">Update internal reel 2024
+                            </h4>
+                            <p class="text-xs text-[#555558] mb-4">Compile best sections of Q3 work into a new 30s cut.
+                            </p>
+                            <div class="flex items-center justify-between pt-3 border-t border-[rgba(255,255,255,0.07)]">
+                                <div
+                                    class="w-6 h-6 rounded-full bg-elevated flex items-center justify-center text-[10px] font-bold">
+                                    DB</div>
+                                <span class="text-xs font-medium text-[#555558]"><i
+                                        class="fa-regular fa-calendar mr-1"></i> Oct 30</span>
+                            </div>
+                        </div>
+
+                        <!-- Card -->
+                        <div
+                            class="bg-light p-4 rounded-xl shadow-sm border border-[rgba(255,255,255,0.07)] cursor-grab hover:border-secondary transition-colors">
+                            <div class="flex justify-between items-start mb-2">
+                                <span
+                                    class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Aura
+                                    Bank</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-[#f0f0ee] mb-2 leading-tight">Export loading animations
+                                Lottie</h4>
+                            <p class="text-xs text-[#555558] mb-4">Export the 4 loading spinners created yesterday to
+                                Lottie JSON for Marcus.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-[rgba(255,255,255,0.07)]">
+                                <div
+                                    class="w-6 h-6 rounded-full bg-elevated flex items-center justify-center text-[10px] font-bold">
+                                    DB</div>
+                                <span class="text-xs font-bold text-rose-500"><i
+                                        class="fa-regular fa-calendar mr-1"></i> Tomorrow</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column: In Progress -->
+                <div class="w-80 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4 px-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                            <h3 class="font-bold text-sm text-[#8a8a8a]">IN PROGRESS</h3>
+                            <span
+                                class="bg-elevated text-[#8a8a8a] text-xs px-2 py-0.5 rounded-full font-bold">1</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto space-y-3 px-1 pb-1 pr-2">
+                        <!-- Card -->
+                        <div
+                            class="bg-light p-4 rounded-xl shadow-sm border-2 border-secondary/50 cursor-grab hover:border-secondary transition-colors relative overflow-hidden">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span
+                                    class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Horizon</span>
+                                <span class="text-[10px] text-[#555558] bg-light px-2 py-0.5 rounded"><i
+                                        class="fa-solid fa-spinner animate-spin text-secondary mr-1"></i> Doing</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-[#f0f0ee] mb-2 leading-tight">Adjust End Timing on Logo
+                                Reveal</h4>
+                            <p class="text-xs text-[#555558] mb-4">Sophia requested extending the hold at the end by 1.5
+                                seconds.</p>
+                            <div class="flex gap-2 mb-3">
+                                <span class="text-[10px] bg-light text-[#555558] px-2 py-1 rounded"><i
+                                        class="fa-solid fa-paperclip"></i> 1 file</span>
+                                <span class="text-[10px] bg-light text-[#555558] px-2 py-1 rounded"><i
+                                        class="fa-regular fa-comment"></i> 2</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-[rgba(255,255,255,0.07)]">
+                                <div
+                                    class="w-6 h-6 rounded-full bg-elevated flex items-center justify-center text-[10px] font-bold">
+                                    DB</div>
+                                <span class="text-xs font-bold text-rose-500"><i
+                                        class="fa-regular fa-calendar mr-1"></i> Today</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column: Review -->
+                <div class="w-80 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4 px-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            <h3 class="font-bold text-sm text-[#8a8a8a]">IN REVIEW</h3>
+                            <span
+                                class="bg-elevated text-[#8a8a8a] text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto space-y-3 px-1 pb-1 pr-2">
+                        <div
+                            class="h-32 border-2 border-dashed border-[rgba(255,255,255,0.07)] rounded-xl flex items-center justify-center text-[#555558] text-sm font-medium">
+                            Drop tasks here
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column: Done -->
+                <div class="w-80 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4 px-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <h3 class="font-bold text-sm text-[#8a8a8a]">COMPLETED (THIS WEEK)</h3>
+                            <span
+                                class="bg-elevated text-[#8a8a8a] text-xs px-2 py-0.5 rounded-full font-bold">1</span>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto space-y-3 px-1 pb-1 pr-2">
+                        <!-- Card -->
+                        <div class="bg-dark p-4 rounded-xl border border-[rgba(255,255,255,0.07)]/60 opacity-70">
+                            <div class="flex justify-between items-start mb-2">
+                                <span
+                                    class="text-[#555558] text-[10px] font-bold px-2 py-0.5 rounded border border-[rgba(255,255,255,0.07)] uppercase">Legacy
+                                    Game</span>
+                                <i class="fa-solid fa-check-circle text-emerald-500"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-[#f0f0ee] mb-1 line-through">Render turnarounds character
+                                1</h4>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-client.js"></script>
+<script src="../js/portal-auth.js"></script>
+<script src="../js/portal-db.js"></script>
+<script src="../js/supabase.js"></script>
+<script>
+    ZenithPortalAuth.ready().then(async () => {
+        if (!ZenithPortalAuth.isStaffLoggedIn()) {
+            window.location.replace('login.html');
+        }
+    });
+</script>
+</body>
+
+</html>
+
+
+
+
+
+

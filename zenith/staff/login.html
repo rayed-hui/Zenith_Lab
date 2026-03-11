@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | Zenith Lab</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    </style>
+</head>
+
+<body class="h-full bg-[#111114] font-['Inter'] text-[#f0f0ee] flex items-center justify-center p-6">
+    <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl bg-[#18181c] border border-[rgba(255,255,255,0.07)]">
+        <div class="bg-gradient-to-r from-[#6C3BFF] to-[#00C2FF] p-8 text-[#f0f0ee] text-center">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <i class="fa-solid fa-cube text-2xl"></i>
+                <span class="font-['Syne'] font-bold text-2xl">Zenith Lab</span>
+            </div>
+            <h1 class="font-['Syne'] text-2xl font-bold">Staff Login</h1>
+            <p class="text-[#8a8a8a] text-sm mt-2">Access your staff workspace</p>
+        </div>
+
+        <div class="p-8">
+            <form id="staff-login-form" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Email</label>
+                    <input id="staff-email" type="email" class="w-full rounded-xl border-[rgba(255,255,255,0.07)] bg-[#1f1f24]"
+                        placeholder="staff@zenithlab.studio" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Password</label>
+                    <input id="staff-password" type="password" class="w-full rounded-xl border-[rgba(255,255,255,0.07)] bg-[#1f1f24]"
+                        placeholder="Enter password" required>
+                </div>
+
+                <p id="staff-login-error" class="text-sm text-rose-600 hidden"></p>
+                <p class="text-xs text-[#555558] italic">Demo: staff@zenithlab.studio / staff123</p>
+
+                <button type="submit"
+                    class="w-full rounded-xl bg-gradient-to-r from-[#6C3BFF] to-[#00C2FF] text-[#f0f0ee] font-bold py-3.5 hover:opacity-90 transition-opacity">Sign
+                    In</button>
+            </form>
+
+            <a href="../index.html"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-[#555558] hover:text-[#6C3BFF] mt-6"><i
+                    class="fa-solid fa-arrow-left"></i> Back to site</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/portal-auth.js"></script>
+    <script src="../js/portal-db.js"></script>
+    <script src="../js/supabase.js"></script>
+    <script>
+        ZenithPortalAuth.ready().then(async () => {
+        document.getElementById('staff-login-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const email = document.getElementById('staff-email').value.trim().toLowerCase();
+            const password = document.getElementById('staff-password').value;
+            const errorEl = document.getElementById('staff-login-error');
+
+            if (email !== 'staff@zenithlab.studio' || password !== 'staff123') {
+                errorEl.textContent = 'Invalid staff credentials.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            ZenithPortalAuth.loginStaff({ email, password, name: 'Operations Staff' });
+            window.location.href = 'index.html';
+        });
+        });
+    </script>
+</body>
+
+</html>
+
+
+

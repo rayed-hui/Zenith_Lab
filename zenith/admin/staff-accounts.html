@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Accounts | Zenith Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+  <style>body{opacity:1!important;visibility:visible!important}.reveal-up{opacity:1;transform:translateY(0)}.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center}.modal-box{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:2rem;width:min(90vw,560px);max-height:85vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.2)}</style>
+</head><body>
+<div class="admin-layout">
+  <aside class="admin-sidebar"><div class="brand"><i class="fa-solid fa-cube" style="color:var(--primary)"></i> Zenith Admin</div><nav class="sidebar-nav"><p class="sidebar-group">Overview</p><a href="index.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a><a href="analytics.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Analytics</a><a href="messages.html" class="nav-link"><i class="fa-solid fa-inbox"></i> Messages</a><p class="sidebar-group">Management</p><a href="portfolio-manager.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a><a href="store-manager.html" class="nav-link"><i class="fa-solid fa-store"></i> Store Assets</a><a href="orders.html" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Orders</a><a href="testimonials-manager.html" class="nav-link"><i class="fa-solid fa-quote-left"></i> Testimonials</a><a href="blog-manager.html" class="nav-link"><i class="fa-solid fa-pen-nib"></i> Blog Manager</a><p class="sidebar-group">Owner</p><a href="team-manager.html" class="nav-link"><i class="fa-solid fa-users"></i> Team Manager</a><a href="staff-accounts.html" class="nav-link active"><i class="fa-solid fa-user-shield"></i> Staff Accounts</a><p class="sidebar-group">System</p><a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a><button class="nav-link" style="width:100%;border:0;text-align:left;background:transparent;" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button></nav></aside>
+  <section class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-title">Staff Accounts</div>
+      <div class="topbar-actions">
+        <span class="notification-meta"><strong data-admin-name></strong> (<span data-admin-role></span>)</span>
+        <button class="btn btn-primary" id="add-staff-btn"><i class="fa-solid fa-plus"></i> Add Staff</button>
+      </div>
+    </header>
+    <main class="main-content" id="page-content">
+      <div id="owner-gate"></div>
+      <div id="staff-list"></div>
+    </main>
+  </section>
+</div>
+<div id="staff-modal" style="display:none"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="admin.js"></script>
+<script>
+ZenithPortalAuth.ready().then(async () => {
+if(!ZenithPortalAuth.isAdminLoggedIn()){window.location.replace('login.html');return;}
+document.querySelectorAll('[data-admin-name]').forEach(function(el){el.textContent=ZenithPortalAuth.getAdminName()});
+document.querySelectorAll('[data-admin-role]').forEach(function(el){el.textContent=ZenithPortalAuth.getAdminRole()});
+document.getElementById('logout-btn').addEventListener('click',async function(){await ZenithPortalAuth.logoutAdmin();window.location.href='login.html';});
+if(ZenithPortalAuth.getAdminRole()!=='owner'){document.getElementById('owner-gate').innerHTML='<div class="card" style="text-align:center;padding:3rem;"><i class="fa-solid fa-lock" style="font-size:2rem;color:#555558;"></i><h3 style="margin-top:1rem;">Owner Only</h3><p style="color:#555558;">Staff cannot manage other staff accounts.</p></div>';document.getElementById('staff-list').style.display='none';document.getElementById('add-staff-btn').style.display='none';}
+else{
+let staffAccounts = [];
+function getStaffById(id){ return staffAccounts.find(function(s){ return String(s.id)===String(id); }) || null; }
+
+async function loadStaff(){
+  document.getElementById('staff-list').innerHTML=Array.from({length:5}).map(function(){return '<div class="card animate-pulse" style="padding:1rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:12px;"><div style="height:12px;background:#1f1f24;border-radius:6px;width:35%;margin-bottom:8px;"></div><div style="height:10px;background:#18181c;border-radius:6px;width:50%;"></div></div>';}).join('');
+  staffAccounts = await ZenithSupabase.getRows('staff_accounts', {
+    orderBy: 'createdAt',
+    ascending: false
+  });
+  renderStaff();
+}
+
+function showStaffModal(item){
+  var isEdit = !!item;
+  document.getElementById('staff-modal').style.display='block';
+  document.getElementById('staff-modal').innerHTML='<div class="modal-overlay" id="smodal-bg"><div class="modal-box"><h3 style="font-weight:700;font-size:1.2rem;margin-bottom:1rem;">'+(isEdit?'Edit':'Add')+' Staff</h3><form id="staff-form"><label class="block text-sm font-semibold mb-1">Name</label><input id="s-name" class="w-full rounded-lg border-[rgba(255,255,255,0.07)] bg-dark mb-3" required value="'+(item?item.name:'')+'"><label class="block text-sm font-semibold mb-1">Email</label><input id="s-email" type="email" class="w-full rounded-lg border-[rgba(255,255,255,0.07)] bg-dark mb-3" required value="'+(item?item.email:'')+'"><label class="block text-sm font-semibold mb-1">Temporary Password</label><input id="s-pass" class="w-full rounded-lg border-[rgba(255,255,255,0.07)] bg-dark mb-3" required value="'+(item&&item.tempPassword?item.tempPassword:'')+'"><div style="display:flex;gap:.5rem;justify-content:flex-end"><button type="button" class="btn btn-outline" onclick="closeStaffModal()">Cancel</button><button type="submit" class="btn btn-primary">'+(isEdit?'Save':'Add')+'</button></div></form></div></div>';
+  document.getElementById('smodal-bg').addEventListener('click',function(e){if(e.target===this)closeStaffModal()});
+  document.getElementById('staff-form').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var payload = {name:document.getElementById('s-name').value,email:document.getElementById('s-email').value,tempPassword:document.getElementById('s-pass').value};
+    if(isEdit){
+      await ZenithSupabase.updateRow('staff_accounts', item.id, payload);
+    } else {
+      await ZenithSupabase.insertRow('staff_accounts', payload);
+    }
+    closeStaffModal();
+    await loadStaff();
+  });
+}
+window.showStaffModal=showStaffModal;
+function closeStaffModal(){document.getElementById('staff-modal').style.display='none';document.getElementById('staff-modal').innerHTML='';}
+window.closeStaffModal=closeStaffModal;
+async function editStaff(id){
+  var item = getStaffById(id);
+  if(!item){ item = await ZenithSupabase.getRowById('staff_accounts', id); }
+  if(!item) return;
+  showStaffModal(item);
+}
+window.editStaff=editStaff;
+async function removeStaff(id){if(confirm('Remove this staff member?')){await ZenithSupabase.deleteRow('staff_accounts',id);await loadStaff();}}
+window.removeStaff=removeStaff;
+function renderStaff(){
+  if(!staffAccounts.length){
+    document.getElementById('staff-list').innerHTML='<div class="card" style="padding:2rem;text-align:center;color:#8a8a8a;">No staff accounts yet</div>';
+    return;
+  }
+  document.getElementById('staff-list').innerHTML=staffAccounts.map(function(s){return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:1rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:12px;"><div><strong>'+(s.name||'')+'</strong><p style="color:#8a8a8a;font-size:.85rem;">'+(s.email||'')+'</p></div><div style="display:flex;gap:.5rem;"><button class="btn btn-outline" style="font-size:.8rem;padding:.3rem .8rem;" onclick="editStaff(\''+s.id+'\')"><i class="fa-solid fa-pen"></i> Edit</button><button class="btn" style="font-size:.8rem;padding:.3rem .8rem;color:#ef4444;border:1px solid #fecaca;" onclick="removeStaff(\''+s.id+'\')"><i class="fa-solid fa-trash"></i> Remove</button></div></div>'}).join('');
+}
+document.getElementById('add-staff-btn').addEventListener('click',function(){showStaffModal(null)});
+await loadStaff();
+}
+});
+</script>
+</body></html>
+
+
+
+

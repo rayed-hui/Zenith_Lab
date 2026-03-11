@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard | Zenith Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+  <style>
+    body {
+      opacity: 1 !important;
+      visibility: visible !important;
+      background: #111114;
+      color: #f0f0ee;
+    }
+
+    .reveal-up {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    :root {
+      --bg: #111114;
+      --card: #18181c;
+      --sidebar: #18181c;
+      --text: #f0f0ee;
+      --muted: #8a8a8a;
+      --line: rgba(255, 255, 255, 0.07);
+      --primary: #6c3bff;
+      --secondary: #00c2ff;
+      --elevated: #1f1f24;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+    }
+
+    .admin-sidebar {
+      background: var(--sidebar);
+      border-right: 1px solid var(--line);
+    }
+
+    .brand {
+      color: var(--text);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sidebar-group {
+      color: var(--muted);
+    }
+
+    .nav-link {
+      color: var(--text);
+    }
+
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      background: color-mix(in srgb, var(--primary) 24%, transparent);
+      color: var(--primary);
+    }
+
+    .nav-link .badge {
+      background: color-mix(in srgb, var(--primary) 20%, transparent);
+      color: var(--primary);
+    }
+
+    .unread-pill {
+      background: var(--primary);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--text);
+    }
+  </style>
+</head>
+
+<body data-admin-auth="skip" data-owner-only="true">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="brand"><i class="fa-solid fa-cube" style="color:var(--primary)"></i> Zenith Admin</div>
+      <nav class="sidebar-nav">
+        <p class="sidebar-group">Overview</p>
+        <a href="dashboard.html" class="nav-link active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+        <a href="../admin/analytics.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+        <a href="../admin/messages.html" class="nav-link"><i class="fa-solid fa-inbox"></i> Messages <span id="sidebar-msg-badge" class="badge">0</span></a>
+
+        <p class="sidebar-group">Management</p>
+        <a href="../admin/portfolio-manager.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+        <a href="../admin/store-manager.html" class="nav-link"><i class="fa-solid fa-store"></i> Store Assets</a>
+        <a href="../admin/orders.html" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Orders</a>
+        <a href="../admin/testimonials-manager.html" class="nav-link"><i class="fa-solid fa-quote-left"></i> Testimonials</a>
+        <a href="../admin/blog-manager.html" class="nav-link"><i class="fa-solid fa-pen-nib"></i> Blog Manager</a>
+
+        <p class="sidebar-group">Owner</p>
+        <a href="../admin/team-manager.html" class="nav-link"><i class="fa-solid fa-users"></i> Team Manager</a>
+        <a href="../admin/staff-accounts.html" class="nav-link"><i class="fa-solid fa-user-shield"></i> Staff Accounts</a>
+
+        <p class="sidebar-group">System</p>
+        <a href="../admin/settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+        <button id="owner-logout-btn" class="nav-link" style="width:100%; border:0; text-align:left; background:transparent;"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+      </nav>
+    </aside>
+
+    <section class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-title">Dashboard</div>
+        <div class="topbar-actions">
+          <span class="notification-meta"><strong data-admin-name></strong> (<span data-admin-role></span>)</span>
+          <a href="../index.html" target="_blank" class="btn btn-outline" style="text-decoration:none;">View Site</a>
+          <div class="notif-anchor">
+            <button id="admin-notif-btn" class="icon-btn"><i class="fa-solid fa-bell"></i><span id="admin-notif-unread" class="unread-pill">0</span></button>
+            <div id="admin-notif-dropdown" class="notification-dropdown">
+              <div class="notification-item"><strong>Notifications</strong></div>
+              <div id="notification-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content" id="page-content">
+        <section class="grid grid-4" style="margin-bottom:1rem;">
+          <article class="card">
+            <h4>Total Revenue</h4>
+            <div class="stat-value">$184,920</div>
+            <div class="notification-meta">+12.4% this month</div>
+          </article>
+          <article class="card">
+            <h4>Open Orders</h4>
+            <div class="stat-value">34</div>
+            <div class="notification-meta">8 pending fulfillment</div>
+          </article>
+          <article class="card">
+            <h4>Store Assets</h4>
+            <div class="stat-value">126</div>
+            <div class="notification-meta">19 featured products</div>
+          </article>
+          <article class="card">
+            <h4>Team Members</h4>
+            <div class="stat-value">11</div>
+            <div class="notification-meta">2 new this quarter</div>
+          </article>
+        </section>
+
+        <section class="grid grid-2">
+          <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+              <h3>Recent Activity (Last 10)</h3>
+              <button class="btn btn-outline" data-log-action="Opened" data-log-item="Dashboard">Log View</button>
+            </div>
+            <div id="activity-feed"></div>
+          </article>
+
+          <article class="card">
+            <h3 style="margin-bottom:0.8rem;">Quick Actions</h3>
+            <div class="grid" style="grid-template-columns:repeat(2, minmax(0,1fr));">
+              <button class="btn btn-primary" data-log-action="Created" data-log-item="New Portfolio Item">New Portfolio Item</button>
+              <button class="btn btn-outline" data-log-action="Opened" data-log-item="Order Queue">Review Orders</button>
+              <button class="btn btn-outline" data-log-action="Opened" data-log-item="Team Manager">Manage Team</button>
+              <button class="btn btn-outline" data-log-action="Opened" data-log-item="Payment Settings">Payment Settings</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script>
+    ZenithPortalAuth.ready().then(async () => {
+      if (!ZenithPortalAuth.isAdminLoggedIn()) {
+        window.location.replace('../client/login.html');
+        return;
+      }
+
+      const role = ZenithPortalAuth.getAdminRole();
+      if (role !== 'owner') {
+        window.location.replace('../staff/dashboard.html');
+        return;
+      }
+
+      sessionStorage.setItem('zenith_admin_auth', 'true');
+      sessionStorage.setItem('zenith_admin_role', role || 'owner');
+      sessionStorage.setItem('zenith_admin_name', ZenithPortalAuth.getAdminName());
+
+      if (!localStorage.getItem('zenith_admin_activity_log')) {
+        const seed = [
+          { timestamp: new Date().toISOString(), role: 'owner', action: 'Published', item: 'New landing page article' },
+          { timestamp: new Date(Date.now() - 3600000).toISOString(), role: 'staff', action: 'Updated', item: 'Asset pricing for UI kit' },
+          { timestamp: new Date(Date.now() - 7200000).toISOString(), role: 'owner', action: 'Approved', item: 'Client testimonial #42' }
+        ];
+        localStorage.setItem('zenith_admin_activity_log', JSON.stringify(seed));
+      }
+
+      const logoutBtn = document.getElementById('owner-logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          await ZenithPortalAuth.logoutAdmin();
+          window.location.replace('../client/login.html');
+        });
+      }
+    });
+  </script>
+  <script src="../admin/admin.js"></script>
+</body>
+
+</html>

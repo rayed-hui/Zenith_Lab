@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics | Zenith Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+    <style>
+        body { opacity: 1 !important; visibility: visible !important; }
+        .reveal-up { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+
+<body data-owner-only="true">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="brand"><i class="fa-solid fa-cube" style="color:var(--primary)"></i> Zenith Admin</div>
+      <nav class="sidebar-nav">
+        <p class="sidebar-group">Overview</p>
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+        <a href="analytics.html" class="nav-link active"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+        <a href="messages.html" class="nav-link"><i class="fa-solid fa-inbox"></i> Messages <span
+            class="badge">0</span></a>
+
+        <p class="sidebar-group">Management</p>
+        <a href="portfolio-manager.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+        <a href="store-manager.html" class="nav-link"><i class="fa-solid fa-store"></i> Store Assets</a>
+        <a href="orders.html" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Orders</a>
+        <a href="testimonials-manager.html" class="nav-link"><i class="fa-solid fa-quote-left"></i> Testimonials</a>
+        <a href="blog-manager.html" class="nav-link"><i class="fa-solid fa-pen-nib"></i> Blog Manager</a>
+
+        <p class="sidebar-group">Owner</p>
+        <a href="team-manager.html" class="nav-link"><i class="fa-solid fa-users"></i> Team Manager</a>
+        <a href="staff-accounts.html" class="nav-link"><i class="fa-solid fa-user-shield"></i> Staff Accounts</a>
+
+        <p class="sidebar-group">System</p>
+        <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+        <button class="nav-link" style="width:100%; border:0; text-align:left; background:transparent;"
+          onclick="ZenithAdmin.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+      </nav>
+    </aside>
+
+    <section class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-title">Analytics & Activity</div>
+        <div class="topbar-actions">
+          <span class="notification-meta"><strong data-admin-name></strong> (<span data-admin-role></span>)</span>
+          <select id="timeRange" class="btn btn-outline" style="padding:0.4rem; height:auto; font-size:0.8rem;"
+            onchange="ZenithAdmin.logAction('Changed Filter', 'Analytics Range: ' + this.value)">
+            <option value="7d">Last 7 Days</option>
+            <option value="30d" selected>Last 30 Days</option>
+            <option value="90d">Last 90 Days</option>
+          </select>
+          <div class="notif-anchor">
+            <button id="admin-notif-btn" class="icon-btn"><i class="fa-solid fa-bell"></i><span id="admin-notif-unread"
+                class="unread-pill">0</span></button>
+            <div id="admin-notif-dropdown" class="notification-dropdown">
+              <div class="notification-item"><strong>Notifications</strong></div>
+              <div id="notification-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content" id="page-content">
+
+        <div class="grid grid-2" style="margin-bottom:1.5rem;">
+          <!-- Revenue Over Time -->
+          <article class="card">
+            <h3 style="margin-bottom:1rem; font-family:'Syne', sans-serif;">Store Revenue</h3>
+            <div style="position:relative; height:260px; width:100%;">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </article>
+
+          <!-- Traffic Sources -->
+          <article class="card">
+            <h3 style="margin-bottom:1rem; font-family:'Syne', sans-serif;">Traffic Sources</h3>
+            <div style="position:relative; height:260px; width:100%; display:flex; justify-content:center;">
+              <canvas id="trafficChart"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid grid-2" style="margin-bottom:2rem;">
+          <!-- Top Pages -->
+          <article class="card">
+            <h3 style="margin-bottom:1rem; font-family:'Syne', sans-serif;">Top Pages</h3>
+            <div class="table-wrap" style="border:none;">
+              <table style="font-size:0.85rem;">
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600;"><i class="fa-solid fa-home text-[#555558]" style="width:20px;"></i> /
+                      (Home)</td>
+                    <td style="text-align:right;">45,210</td>
+                    <td style="text-align:right; color:var(--success);"><i class="fa-solid fa-caret-up"></i> 12%</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;"><i class="fa-solid fa-briefcase text-[#555558]"
+                        style="width:20px;"></i> /portfolio</td>
+                    <td style="text-align:right;">22,104</td>
+                    <td style="text-align:right; color:var(--success);"><i class="fa-solid fa-caret-up"></i> 4%</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;"><i class="fa-solid fa-store text-[#555558]" style="width:20px;"></i>
+                      /store</td>
+                    <td style="text-align:right;">18,992</td>
+                    <td style="text-align:right; color:var(--success);"><i class="fa-solid fa-caret-up"></i> 24%</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;"><i class="fa-solid fa-pen-nib text-[#555558]" style="width:20px;"></i>
+                      /blog</td>
+                    <td style="text-align:right;">12,050</td>
+                    <td style="text-align:right; color:var(--danger);"><i class="fa-solid fa-caret-down"></i> 2%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Top Assets -->
+          <article class="card">
+            <h3 style="margin-bottom:1rem; font-family:'Syne', sans-serif;">Top Selling Assets</h3>
+            <div class="table-wrap" style="border:none;">
+              <table style="font-size:0.85rem;">
+                <tbody id="top-selling-table">
+                  <tr>
+                    <td style="font-weight:600;">
+                      <div
+                        style="width:24px; height:24px; display:inline-block; vertical-align:middle; margin-right:8px; border-radius:4px; overflow:hidden;">
+                        <img
+                          src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=64&q=80"
+                          style="width:100%; height:100%; object-fit:cover;"></div> Neo-Brutalism UI Kit
+                    </td>
+                    <td style="text-align:right;">$7,105</td>
+                    <td style="text-align:right;">145 units</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;">
+                      <div
+                        style="width:24px; height:24px; display:inline-block; vertical-align:middle; margin-right:8px; border-radius:4px; overflow:hidden;">
+                        <img
+                          src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=64&q=80"
+                          style="width:100%; height:100%; object-fit:cover;"></div> Abstract Scifi Pack
+                    </td>
+                    <td style="text-align:right;">$11,078</td>
+                    <td style="text-align:right;">382 units</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600;">
+                      <div
+                        style="width:24px; height:24px; display:inline-block; vertical-align:middle; margin-right:8px; border-radius:4px; overflow:hidden;">
+                        <img
+                          src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=64&q=80"
+                          style="width:100%; height:100%; object-fit:cover;"></div> Retro Arcade
+                    </td>
+                    <td style="text-align:right;">$4,806</td>
+                    <td style="text-align:right;">54 units</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="font-family:'Syne', sans-serif;">Full System Activity Log</h3>
+            <select id="activity-filter" style="width:160px; padding:0.4rem; height:auto; font-size:0.8rem;">
+              <option value="all">All Roles</option>
+              <option value="owner">Owner Activity</option>
+              <option value="staff">Staff Activity</option>
+            </select>
+          </div>
+
+          <div class="table-wrap max-h-[400px] overflow-y-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                  <th>Item Focus</th>
+                </tr>
+              </thead>
+              <tbody id="activity-log-table-body">
+                <!-- Populated by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    ZenithPortalAuth.ready().then(async () => {
+      if (!ZenithPortalAuth.isAdminLoggedIn()) {
+        window.location.replace('login.html');
+        return;
+      }
+      // Only run charts if user is owner
+      if (ZenithAdmin.getRole() !== 'owner') return;
+
+      Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();
+      Chart.defaults.font.family = 'Inter';
+
+      const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#6C3BFF';
+      const secondaryColor = getComputedStyle(document.documentElement).getPropertyValue('--secondary').trim() || '#00C2FF';
+      const gridColor = getComputedStyle(document.documentElement).getPropertyValue('--line').trim() || '#2a2a3c';
+
+      // Revenue Chart
+      const ctxRev = document.getElementById('revenueChart').getContext('2d');
+      const gradient = ctxRev.createLinearGradient(0, 0, 0, 300);
+      gradient.addColorStop(0, primaryColor + '40'); // 25% opacity
+      gradient.addColorStop(1, primaryColor + '00'); // 0% opacity
+
+      new Chart(ctxRev, {
+        type: 'line',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [{
+            label: 'Revenue USD',
+            data: [1200, 1900, 1500, 2200, 1800, 3200, 4100],
+            borderColor: primaryColor,
+            backgroundColor: gradient,
+            borderWidth: 3,
+            tension: 0.4,
+            fill: true,
+            pointBackgroundColor: '#f0f0ee',
+            pointBorderColor: primaryColor,
+            pointRadius: 4,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: gridColor, drawBorder: false },
+              border: { display: false }
+            },
+            x: {
+              grid: { display: false },
+              border: { display: false }
+            }
+          }
+        }
+      });
+
+      // Traffic Chart
+      const ctxTraf = document.getElementById('trafficChart').getContext('2d');
+      new Chart(ctxTraf, {
+        type: 'doughnut',
+        data: {
+          labels: ['Direct', 'Social', 'Referral', 'Organic'],
+          datasets: [{
+            data: [35, 25, 20, 20],
+            backgroundColor: [
+              primaryColor,
+              secondaryColor,
+              '#10B981', // Emerald
+              '#F59E0B'  // Amber
+            ],
+            borderWidth: 0,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right' }
+          },
+          cutout: '70%'
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
+
+

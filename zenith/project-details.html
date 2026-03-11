@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details | Zenith Lab</title>
+    <!-- CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], space: ['Space Grotesk', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .reveal-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-[#f0f0ee] font-inter antialiased overflow-x-hidden">
+
+    <!-- Simple Navbar -->
+    <nav
+        class="fixed top-0 w-full z-[9999] bg-light/80 backdrop-blur-md border-b border-primary/10 py-4 transition-all duration-400">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="portfolio.html" class="flex items-center gap-3 group">
+                <i class="fa-solid fa-arrow-left text-lg text-[#555558] group-hover:text-primary transition-colors"></i>
+                <span
+                    class="font-syne font-bold text-lg text-[#8a8a8a] group-hover:text-[#f0f0ee] transition-colors">Back
+                    to Portfolio</span>
+            </a>
+            <a href="contact.html" class="btn-primary px-6 py-2 rounded-full font-bold text-sm">Start a Project</a>
+        </div>
+    </nav>
+
+    <!-- Project Content (Hidden initially until loaded) -->
+    <div id="project-main" class="invisible">
+        <header id="project-header" class="relative w-full h-[70vh] md:h-[80vh] bg-elevated mt-16 overflow-hidden">
+            <img id="project-hero-img" src="" alt="Hero" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full p-6 md:p-16 z-10">
+                <div class="max-w-7xl mx-auto reveal-up">
+                    <span id="project-tag"
+                        class="inline-block px-3 py-1 bg-light/10 backdrop-blur text-[#f0f0ee] text-xs font-bold uppercase tracking-widest rounded-full mb-6 border border-[rgba(255,255,255,0.07)]">Category</span>
+                    <h1 id="project-title" class="text-5xl md:text-8xl font-syne font-black text-[#f0f0ee] leading-tight">
+                        Project Title</h1>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-6 py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <div class="lg:col-span-4 order-2 lg:order-1">
+                    <div class="sticky top-32 p-8 rounded-3xl border border-[rgba(255,255,255,0.07)] bg-light shadow-sm reveal-up">
+                        <h3 class="font-bold text-lg mb-6 text-[#f0f0ee] border-b border-[rgba(255,255,255,0.07)] pb-4">Project Details
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-[#555558] font-bold mb-1">Client</p>
+                                <p id="project-client" class="font-medium text-[#f0f0ee]">Client Name</p>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-[#555558] font-bold mb-1">Year</p>
+                                <p id="project-year" class="font-medium text-[#f0f0ee]">2024</p>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-[#555558] font-bold mb-1">Services</p>
+                                <p id="project-services" class="font-medium text-[#f0f0ee]">Services Provided</p>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-[#555558] font-bold mb-1">Live Link</p>
+                                <a id="project-link" href="#" target="_blank"
+                                    class="font-bold text-primary hover:underline flex items-center gap-1">Visit Site <i
+                                        class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 order-1 lg:order-2 reveal-up">
+                    <h2 class="text-3xl font-syne font-bold mb-6">The Challenge</h2>
+                    <p id="project-challenge" class="text-lg text-[#8a8a8a] leading-relaxed mb-12">The challenge
+                        description...</p>
+
+                    <h2 class="text-3xl font-syne font-bold mb-6">The Solution</h2>
+                    <p id="project-solution" class="text-lg text-[#8a8a8a] leading-relaxed mb-12">The solution
+                        description...</p>
+
+                    <div id="project-imagery" class="space-y-6 mt-16">
+                        <!-- Dynamic images injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="next-project-section"
+            class="border-t border-[rgba(255,255,255,0.07)] bg-light py-24 px-6 text-center shadow-[inset_0_10px_30px_rgba(0,194,255,0.02)]">
+            <p class="text-sm font-bold uppercase tracking-widest text-[#555558] mb-4">Next Project</p>
+            <a id="next-project-link" href="#" class="inline-block group">
+                <h2 id="next-project-title"
+                    class="text-5xl md:text-7xl font-syne font-bold text-[#f0f0ee] group-hover:text-primary transition-colors">
+                    Aura Banking</h2>
+            </a>
+        </div>
+    </div>
+
+    <!-- Error/Not Found state -->
+    <div id="error-state" class="hidden min-h-screen flex flex-col items-center justify-center p-6 text-center">
+        <h1 class="text-6xl font-syne font-black text-[#f0f0ee] mb-4">404</h1>
+        <p class="text-xl text-[#8a8a8a] mb-8">Project not found in our archive.</p>
+        <a href="portfolio.html" class="btn-primary px-8 py-3 rounded-full font-bold">Back to Portfolio</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/portal-db.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/transitions.js"></script>
+    <script src="js/chat.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const projectId = params.get('id');
+
+            if (!projectId) {
+                showError();
+                return;
+            }
+
+            const project = await ZenithSupabase.getRowById('portfolio', projectId, {
+                fallbackCollection: 'portfolioItems'
+            });
+
+            if (!project) {
+                showError();
+                return;
+            }
+
+            // Populate data
+            document.title = `${project.title} | Zenith Lab`;
+            document.getElementById('project-title').textContent = project.title;
+            document.getElementById('project-tag').textContent = project.category;
+            document.getElementById('project-hero-img').src = project.imageUrl || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80';
+            document.getElementById('project-client').textContent = project.client || 'Proprietary Concept';
+            document.getElementById('project-year').textContent = project.year || '2024';
+            document.getElementById('project-services').textContent = Array.isArray(project.tags) ? project.tags.join(', ') : (project.services || project.category || 'Creative Development');
+            document.getElementById('project-challenge').textContent = project.description;
+            const categoryLabel = (project.category || 'creative').toLowerCase();
+            document.getElementById('project-solution').textContent = `We implemented a cutting-edge ${categoryLabel} solution utilizing modern web technologies and a focus on visual excellence.`;
+
+            // Next project
+            const allProjects = await ZenithSupabase.getRows('portfolio', {
+                fallbackCollection: 'portfolioItems',
+                orderBy: 'createdAt',
+                ascending: false
+            });
+            if (allProjects.length > 0) {
+                const currentIndex = allProjects.findIndex(p => String(p.id) === String(project.id));
+                const safeIndex = currentIndex >= 0 ? currentIndex : 0;
+                const nextProject = allProjects[(safeIndex + 1) % allProjects.length];
+                if (nextProject) {
+                    document.getElementById('next-project-title').textContent = nextProject.title;
+                    document.getElementById('next-project-link').href = `project-details.html?id=${nextProject.id}`;
+                }
+            }
+
+            // Images
+            const imagery = document.getElementById('project-imagery');
+            const sampleImages = [
+                'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=800&q=80'
+            ];
+            imagery.innerHTML = sampleImages.map((src, i) => `
+                <img src="${src}" class="w-full rounded-2xl shadow-md reveal-up" style="transition-delay: ${0.1 * i}s">
+            `).join('');
+
+            // Show main content
+            document.getElementById('project-main').classList.remove('invisible');
+
+            // GSAP Reveal
+            if (typeof gsap !== 'undefined') {
+                gsap.from(".reveal-up", {
+                    y: 30, opacity: 0, duration: 1.2, ease: "power4.out", stagger: 0.15
+                });
+            }
+
+            function showError() {
+                document.getElementById('error-state').classList.remove('hidden');
+                document.getElementById('project-main').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+
+

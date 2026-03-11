@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Lab | Contact Support</title>
+    <!-- CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], space: ['Space Grotesk', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .reveal-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-[#f0f0ee] font-inter antialiased overflow-x-hidden">
+
+    <!-- Simple Navbar -->
+    <nav
+        class="fixed top-0 w-full z-[9999] bg-light/80 backdrop-blur-md border-b border-primary/10 py-4 transition-all duration-400">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <i class="fa-solid fa-arrow-left text-lg text-[#555558] hover:text-primary transition-colors"></i>
+                <span class="font-syne font-bold text-lg text-[#8a8a8a]">Back</span>
+            </a>
+            <span class="font-syne font-bold text-xl tracking-tight">Zenith Lab</span>
+        </div>
+    </nav>
+
+    <main class="min-h-screen pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16">
+
+            <div class="lg:col-span-5 reveal-up">
+                <h1 class="text-5xl md:text-7xl font-syne font-black text-[#f0f0ee] mb-6 drop-shadow-sm">Let's
+                    Create<br><span class="text-accent-gradient">Together</span></h1>
+                <p class="text-lg text-[#8a8a8a] mb-12">Submit your details below and our creative directors will get
+                    back to you within 24 hours to discuss your next big thing.</p>
+
+                <div
+                    class="space-y-8 bg-light p-8 rounded-3xl border border-[rgba(255,255,255,0.07)] shadow-sm relative overflow-hidden">
+                    <!-- Abstract shape -->
+                    <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary/10 rounded-full blur-2xl"></div>
+
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#f0f0ee] text-sm">Email Us</p>
+                            <a href="mailto:hello@zenithlab.studio"
+                                class="text-[#8a8a8a] hover:text-primary transition-colors">hello@zenithlab.studio</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#f0f0ee] text-sm">Our Lab</p>
+                            <p class="text-[#8a8a8a]">123 Creative Avenue<br>London, UK W1B 1AB</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 mt-8 pt-6 border-t border-[rgba(255,255,255,0.07)]">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-light flex items-center justify-center hover:bg-primary hover:text-[#f0f0ee] transition-colors text-[#8a8a8a]"><i
+                                class="fa-brands fa-twitter"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-light flex items-center justify-center hover:bg-primary hover:text-[#f0f0ee] transition-colors text-[#8a8a8a]"><i
+                                class="fa-brands fa-dribbble"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-light flex items-center justify-center hover:bg-primary hover:text-[#f0f0ee] transition-colors text-[#8a8a8a]"><i
+                                class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 reveal-up" style="transition-delay: 0.2s;">
+                <form
+                    class="bg-light p-8 md:p-12 rounded-[2rem] border border-[rgba(255,255,255,0.07)] shadow-xl shadow-primary/5 relative">
+                    <div id="form-success"
+                        class="absolute inset-0 bg-light/95 backdrop-blur z-50 rounded-[2rem] hidden flex-col items-center justify-center text-center p-8">
+                        <div
+                            class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-4xl mb-6 shadow-lg">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-3xl font-syne font-bold mb-2">Message Sent!</h3>
+                        <p class="text-[#8a8a8a]">We've received your request and will be in touch shortly.</p>
+                        <button type="button" onclick="document.getElementById('form-success').classList.add('hidden')"
+                            class="mt-8 btn-outline px-6 py-2 rounded-full font-bold">Close</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-bold text-[#8a8a8a] mb-2">Full Name</label>
+                            <input type="text"
+                                class="w-full bg-dark border-[rgba(255,255,255,0.07)] rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-[#8a8a8a] mb-2">Email Address</label>
+                            <input type="email"
+                                class="w-full bg-dark border-[rgba(255,255,255,0.07)] rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                                placeholder="john@company.com" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-bold text-[#8a8a8a] mb-2">Project Type</label>
+                            <select
+                                class="w-full bg-dark border-[rgba(255,255,255,0.07)] rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                                <option>3D Design</option>
+                                <option>Video Editing & VFX</option>
+                                <option>Game Development</option>
+                                <option>Web Development</option>
+                                <option>UI/UX Design</option>
+                                <option>Motion Graphics</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-[#8a8a8a] mb-2">Estimated Budget</label>
+                            <select
+                                class="w-full bg-dark border-[rgba(255,255,255,0.07)] rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                                <option>Under $500</option>
+                                <option>$500 - $2,000</option>
+                                <option>$2,000 - $5,000</option>
+                                <option>$5,000 - $10,000</option>
+                                <option>$10,000+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block text-sm font-bold text-[#8a8a8a] mb-2">Project Details</label>
+                        <textarea rows="5"
+                            class="w-full bg-dark border-[rgba(255,255,255,0.07)] rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary transition-all resize-none"
+                            placeholder="Tell us about your brand, your goals, and what you're looking to achieve..."
+                            required></textarea>
+                    </div>
+
+                    <div class="mb-8 flex items-center gap-4">
+                        <button type="button"
+                            class="flex items-center justify-center gap-2 w-full py-4 rounded-xl border-2 border-dashed border-[rgba(255,255,255,0.07)] bg-dark text-[#555558] hover:border-primary hover:text-primary hover:bg-primary/5 transition-all font-medium">
+                            <i class="fa-solid fa-paperclip"></i> Attach Brief or Assets (Optional)
+                        </button>
+                    </div>
+
+                    <button type="submit"
+                        class="btn-primary w-full py-4 rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all flex justify-center items-center gap-2"
+                        onclick="event.preventDefault(); document.getElementById('form-success').classList.remove('hidden'); document.getElementById('form-success').classList.add('flex');">
+                        Send Message <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    <p class="text-center text-xs text-[#555558] mt-4">Average response time: 24 hours.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/transitions.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/portal-db.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contactForm = document.querySelector('form');
+            const successOverlay = document.getElementById('form-success');
+
+            if (typeof window._supabase === 'undefined' && window.supabase && typeof window.supabase.createClient === 'function') {
+                window._supabase = window.supabase.createClient(
+                    'https://quwrxiwtbziecepefjgs.supabase.co',
+                    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF1d3J4aXd0YnppZWNlcGVmamdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI1MzI0MjksImV4cCI6MjA4ODEwODQyOX0._eGFW4Ac12fXuoU3gVPLyUscrrLFWplYfnRp3L1fmdQ'
+                );
+            }
+
+            if (contactForm && successOverlay) {
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                if (submitBtn) submitBtn.removeAttribute('onclick');
+
+                let errorEl = document.getElementById('form-error-message');
+                if (!errorEl) {
+                    errorEl = document.createElement('div');
+                    errorEl.id = 'form-error-message';
+                    errorEl.className = 'hidden mb-4 p-3 rounded-lg bg-red-50 text-red-600 text-sm border border-red-200';
+                    contactForm.insertBefore(errorEl, contactForm.firstChild);
+                }
+
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    errorEl.classList.add('hidden');
+
+                    const nameInput = contactForm.querySelector('input[placeholder="John Doe"]');
+                    const emailInput = contactForm.querySelector('input[placeholder="john@company.com"]');
+                    const messageInput = contactForm.querySelector('textarea');
+                    const dropdowns = contactForm.querySelectorAll('select');
+
+                    const formData = {
+                        name: nameInput ? nameInput.value.trim() : '',
+                        email: emailInput ? emailInput.value.trim() : '',
+                        subject: `Inquiry: ${dropdowns[0] ? dropdowns[0].value : 'Other'} (${dropdowns[1] ? dropdowns[1].value : 'Not specified'})`,
+                        message: messageInput ? messageInput.value.trim() : ''
+                    };
+
+                    if (!formData.name || !formData.email || !formData.message) {
+                        errorEl.textContent = 'Please fill in all required fields.';
+                        errorEl.classList.remove('hidden');
+                        return;
+                    }
+
+                    const { error } = await _supabase.from('messages').insert([{
+                      name: formData.name,
+                      email: formData.email,
+                      subject: formData.subject,
+                      message: formData.message,
+                      status: 'unread',
+                      source: 'contact_form'
+                    }]);
+
+                    if (error) {
+                        errorEl.textContent = 'Failed to send message. Please try again.';
+                        errorEl.classList.remove('hidden');
+                        return;
+                    }
+
+                    successOverlay.classList.remove('hidden');
+                    successOverlay.classList.add('flex');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+
+

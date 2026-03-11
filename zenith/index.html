@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Zenith Lab | We Build What Others Imagine</title>
+    <!-- Tailwind CSS v3 with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Typography: Inter for body, Montserrat/Inter bold for headers -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'zenith-black': '#111114',
+                        'zenith-dark': '#18181c',
+                        'zenith-blue': '#00C2FF',
+                        'zenith-purple': '#6C3BFF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style data-purpose="custom-animations">
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px rgba(0, 194, 255, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(108, 59, 255, 0.4);
+            }
+
+            100% {
+                box-shadow: 0 0 5px rgba(0, 194, 255, 0.2);
+            }
+        }
+
+        .service-card-hover:hover {
+            border-color: #6C3BFF;
+            animation: glow 2s infinite ease-in-out;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #00C2FF, #6C3BFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+    <style>
+        :root {
+            --bg-primary: #111114;
+            --bg-secondary: #18181c;
+            --bg-elevated: #1f1f24;
+            --text-primary: #f0f0ee;
+            --border: rgba(255, 255, 255, 0.07);
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <style>
+        @keyframes marquee {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-33.33%);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-zenith-black text-[#f0f0ee] font-sans selection:bg-zenith-purple selection:text-[#f0f0ee]">
+    <!-- BEGIN: Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-zenith-black/80 backdrop-blur-md border-b border-[rgba(255,255,255,0.07)]">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-extrabold tracking-tighter">ZENITH<span class="text-zenith-blue">LAB</span></div>
+            <div class="hidden md:flex space-x-12 text-sm font-medium uppercase tracking-widest text-[#8a8a8a]">
+                <a class="hover:text-[#f0f0ee] transition-colors" href="#services">Services</a>
+                <a class="hover:text-[#f0f0ee] transition-colors" href="#work">Work</a>
+                <a class="hover:text-[#f0f0ee] transition-colors" href="#process">Process</a>
+                <a class="hover:text-[#f0f0ee] transition-colors" href="#contact">Contact</a>
+            </div>
+            <button
+                class="bg-zenith-dark text-[#f0f0ee] px-6 py-2.5 rounded-full font-bold text-sm hover:bg-zenith-blue hover:text-[#f0f0ee] transition-all">
+                GET IN TOUCH
+            </button>
+        </div>
+    </nav>
+    <!-- END: Navigation -->
+    <!-- BEGIN: Hero Section -->
+    <section class="relative w-full min-h-screen overflow-hidden flex items-center px-6 pt-20" id="hero">
+        <!-- Background Custom Canvas -->
+        <div style="position:absolute; inset:0; width:100%; height:100%; z-index:0; background:#111114;">
+            <canvas id="hero-canvas"
+                style="position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0;"></canvas>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const canvas = document.getElementById('hero-canvas');
+                const ctx = canvas.getContext('2d');
+                let width, height;
+
+                // Mouse/Touch Tracking
+                let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+                let targetMouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+                window.addEventListener('mousemove', (e) => {
+                    targetMouse.x = e.clientX;
+                    targetMouse.y = e.clientY;
+                });
+
+                // Keep scaling robust
+                function resize() {
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    canvas.width = width;
+                    canvas.height = height;
+                }
+                window.addEventListener('resize', resize);
+                resize();
+
+                // 2. ORBS Data
+                const orbs = [];
+                for (let i = 0; i < 7; i++) {
+                    orbs.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 60 + 80,
+                        vx: (Math.random() - 0.5) * 0.4,
+                        vy: (Math.random() - 0.5) * 0.4,
+                        baseOpacity: Math.random() * 0.08 + 0.12,
+                        color: Math.random() > 0.5 ? 'rgba(108, 59, 255,' : 'rgba(0, 194, 255,', // Purple or Blue
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.01 + 0.005
+                    });
+                }
+
+                // Setup Aurora Bands
+                const bands = [
+                    { yOffset: height * 0.3, amplitude: 150, frequency: 0.002, speed: 0.001, color: 'rgba(108, 59, 255, 0.08)' },
+                    { yOffset: height * 0.6, amplitude: 200, frequency: 0.0015, speed: 0.0015, color: 'rgba(0, 194, 255, 0.08)' }
+                ];
+
+                let time = 0;
+
+                function draw() {
+                    // Smooth mouse interpolation
+                    mouse.x += (targetMouse.x - mouse.x) * 0.05;
+                    mouse.y += (targetMouse.y - mouse.y) * 0.05;
+
+                    // Clear
+                    ctx.clearRect(0, 0, width, height);
+
+                    // 1. Aurora Bands (Background gradients)
+                    bands.forEach(band => {
+                        ctx.beginPath();
+                        ctx.moveTo(0, height);
+                        for (let x = 0; x <= width; x += 20) {
+                            // Influence from mouse Y
+                            const mouseInfluence = (mouse.y - height / 2) * 0.1;
+                            const y = band.yOffset + mouseInfluence + Math.sin(x * band.frequency + time * band.speed * 100) * band.amplitude;
+                            ctx.lineTo(x, y);
+                        }
+                        ctx.lineTo(width, height);
+                        ctx.closePath();
+
+                        const gradient = ctx.createLinearGradient(0, 0, 0, height);
+                        gradient.addColorStop(0, 'transparent');
+                        gradient.addColorStop(0.5, band.color);
+                        gradient.addColorStop(1, 'transparent');
+
+                        ctx.fillStyle = gradient;
+                        ctx.fill();
+                    });
+
+                    // 2. Glowing Orbs
+                    orbs.forEach(orb => {
+                        // Move
+                        orb.x += orb.vx;
+                        orb.y += orb.vy;
+
+                        // Bounce off edges smoothly
+                        if (orb.x < -100) orb.vx *= -1;
+                        if (orb.x > width + 100) orb.vx *= -1;
+                        if (orb.y < -100) orb.vy *= -1;
+                        if (orb.y > height + 100) orb.vy *= -1;
+
+                        // Mouse repulsion/attraction (very subtle pull)
+                        const dx = mouse.x - orb.x;
+                        const dy = mouse.y - orb.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 400) {
+                            orb.x += dx * 0.001;
+                            orb.y += dy * 0.001;
+                        }
+
+                        // Pulse opacity & size
+                        orb.phase += orb.speed;
+                        const currentOpacity = orb.baseOpacity + Math.sin(orb.phase) * 0.05;
+                        const currentRadius = orb.radius + Math.sin(orb.phase * 0.5) * 20;
+
+                        // Draw Orb
+                        const radGrad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, currentRadius);
+                        radGrad.addColorStop(0, orb.color + currentOpacity + ')');
+                        radGrad.addColorStop(1, orb.color + '0)');
+
+                        ctx.fillStyle = radGrad;
+                        ctx.beginPath();
+                        ctx.arc(orb.x, orb.y, currentRadius, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+
+                    // 3. Flowing Mesh / Sine Grid
+                    ctx.strokeStyle = 'rgba(0, 194, 255, 0.15)';
+                    ctx.lineWidth = 1;
+
+                    const spacing = 60;
+                    // Horizontal lines
+                    for (let y = -spacing; y < height + spacing; y += spacing) {
+                        ctx.beginPath();
+                        for (let x = 0; x <= width; x += 40) {
+                            // Calculate depth/wave based on x, y, time and mouse
+                            const distX = Math.abs(x - mouse.x);
+                            const distY = Math.abs(y - mouse.y);
+                            const mousePull = Math.max(0, 1 - (distX * distX + distY * distY) / 200000) * 30; // subtle pull area
+
+                            const waveY = Math.sin(x * 0.003 + y * 0.005 + time * 0.02) * 25;
+                            ctx.lineTo(x, y + waveY - mousePull);
+                        }
+                        ctx.stroke();
+                    }
+
+                    time++;
+                    requestAnimationFrame(draw);
+                }
+
+                // Start loop
+                draw();
+            });
+        </script>
+
+        <div
+            class="relative z-10 max-w-7xl mx-auto w-full flex flex-col justify-center items-start pointer-events-none">
+            <!-- Left Content -->
+            <div data-purpose="hero-text-container">
+                <!-- Availability Badge -->
+                <div
+                    class="inline-flex items-center space-x-2 bg-green-500/10 border border-green-500/20 px-4 py-1.5 rounded-full mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span class="text-green-400 text-xs font-bold uppercase tracking-widest">Currently accepting
+                        clients</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-extrabold leading-[0.9] tracking-tighter mb-8">
+                    WE BUILD WHAT <br />
+                    <span class="gradient-text">OTHERS IMAGINE</span>
+                </h1>
+                <p class="text-[#8a8a8a] text-lg md:text-xl max-w-lg mb-10 leading-relaxed">
+                    A high-end creative studio crafting cinematic digital experiences through elite design, 3D, and
+                    motion artistry.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button
+                        class="bg-zenith-blue hover:bg-zenith-purple text-[#f0f0ee] px-10 py-5 rounded-full font-bold transition-all duration-300 transform hover:scale-105 pointer-events-auto">
+                        See Our Work
+                    </button>
+                    <button
+                        class="border border-[rgba(255,255,255,0.07)] hover:border-[rgba(255,255,255,0.07)] text-[#f0f0ee] px-10 py-5 rounded-full font-bold transition-all flex items-center gap-3 pointer-events-auto">
+                        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20">
+                            <path
+                                d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.333-5.89a1.5 1.5 0 000-2.538L6.3 2.841z">
+                            </path>
+                        </svg>
+                        Watch Reel
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden py-4 bg-transparent border-transparent">
+            <div class="flex whitespace-nowrap animate-[marquee_25s_linear_infinite]">
+                <span class="text-sm font-bold uppercase tracking-widest text-[#555558] mx-4">3D Design • Video
+                    Editing • Game Development • Web Development • Motion Graphics • Graphic
+                    Design
+                    • VFX •</span>
+                <span class="text-sm font-bold uppercase tracking-widest text-[#555558] mx-4">3D Design • Video
+                    Editing • Game Development • Web Development • Motion Graphics • Graphic
+                    Design
+                    • VFX •</span>
+                <span class="text-sm font-bold uppercase tracking-widest text-[#555558] mx-4">3D Design • Video
+                    Editing • Game Development • Web Development • Motion Graphics • Graphic
+                    Design
+                    • VFX •</span>
+            </div>
+        </div>
+    </section>
+    <!-- END: Hero Section -->
+    <!-- BEGIN: Services Section -->
+    <section class="py-32 px-6 bg-zenith-dark" id="services">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20">
+                <h2 class="text-sm font-bold tracking-[0.3em] text-zenith-blue uppercase mb-4">What we do</h2>
+                <h3 class="text-4xl md:text-5xl font-extrabold text-[#f0f0ee]">Expertise that elevates.</h3>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service Card 1 -->
+                <div
+                    class="service-card-hover bg-zenith-dark border border-[rgba(255,255,255,0.07)] p-10 rounded-3xl transition-all duration-500 group">
+                    <div
+                        class="w-12 h-12 bg-zenith-blue/10 rounded-2xl flex items-center justify-center mb-8 text-zenith-blue group-hover:bg-zenith-blue group-hover:text-[#f0f0ee] transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">3D Design</h4>
+                    <p class="text-[#8a8a8a] leading-relaxed">Hyper-realistic environments and product visualizations
+                        that defy reality.</p>
+                </div>
+                <!-- Service Card 2 -->
+                <div
+                    class="service-card-hover bg-zenith-dark border border-[rgba(255,255,255,0.07)] p-10 rounded-3xl transition-all duration-500 group">
+                    <div
+                        class="w-12 h-12 bg-zenith-purple/10 rounded-2xl flex items-center justify-center mb-8 text-zenith-purple group-hover:bg-zenith-purple group-hover:text-[#f0f0ee] transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Motion Graphics</h4>
+                    <p class="text-[#8a8a8a] leading-relaxed">Dynamic storytelling through fluid movement and cinematic
+                        compositions.</p>
+                </div>
+                <!-- Service Card 3 -->
+                <div
+                    class="service-card-hover bg-zenith-dark border border-[rgba(255,255,255,0.07)] p-10 rounded-3xl transition-all duration-500 group">
+                    <div
+                        class="w-12 h-12 bg-blue-400/10 rounded-2xl flex items-center justify-center mb-8 text-blue-400 group-hover:bg-blue-400 group-hover:text-[#f0f0ee] transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">UI/UX Design</h4>
+                    <p class="text-[#8a8a8a] leading-relaxed">Intuitive digital interfaces that prioritize user flow and
+                        aesthetic elegance.</p>
+                </div>
+                <!-- Service Card 4 -->
+                <div
+                    class="service-card-hover bg-zenith-dark border border-[rgba(255,255,255,0.07)] p-10 rounded-3xl transition-all duration-500 group">
+                    <div
+                        class="w-12 h-12 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-8 text-indigo-500 group-hover:bg-indigo-500 group-hover:text-[#f0f0ee] transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Video Editing</h4>
+                    <p class="text-[#8a8a8a] leading-relaxed">Pro-level post-production for advertisements, shorts, and
+                        brand films.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: Services Section -->
+    <!-- BEGIN: Portfolio Preview -->
+    <section class="py-32 px-6" id="work">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <h2 class="text-sm font-bold tracking-[0.3em] text-zenith-purple uppercase mb-4">Our Work</h2>
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-[#f0f0ee]">A selection of recent projects</h3>
+                </div>
+                <button
+                    class="text-[#f0f0ee] border-b-2 border-zenith-blue pb-1 font-bold hover:text-zenith-blue transition-colors">
+                    Explore Portfolio
+                </button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8"><!-- Project 1 -->
+                <div class="group relative overflow-hidden rounded-3xl aspect-square bg-zinc-900">
+                    <img alt="3D Design Project"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuApWVTBxbyWMMH5zKvJnnjHn4rGBDOjTRotJgU1aUmmhNuEtjaBMwe6wHHvuR5rPdyUtyK8_fBOyCM0SGop9bLrl1b2D7MGS7852oKOQblic_gx2L2hO3rGCZVKV8uKWbrlSzREUiil9YcUqQnQcjZZi7jHTx22me3bQOSTtBrwwaKEVgOKeQ4w3TQZFYLdHvuUNuRuOkHZ2K6_07X84esgtSBfQxKUEd21NgYzSQXGZzM7uSAupNeDNYq9PYFksv6WMonD1vQ" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-zenith-black/90 via-zenith-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-zenith-blue font-bold tracking-widest text-xs uppercase mb-2">3D Design</span>
+                        <h4 class="text-2xl font-bold mb-4 text-[#f0f0ee]">Cyber Realm 01</h4>
+                        <button
+                            class="text-[#f0f0ee] font-bold flex items-center gap-2 hover:text-zenith-blue transition-colors">View
+                            Project →</button>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden rounded-3xl aspect-square bg-zinc-900">
+                    <img alt="Motion Graphics Project"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqyYNGW_PDO6SZEJhA4prd7xQQyHyTnvtD-MXZVUpFGZ9DVIJ5DIjTaXbPBVQDWHVMt8gkTk_8PKyCiBeBd9AfQXQzZg_vIZXNUd2AfHtp-jGPze-56vHTI6prvvSxomYtwOYZrPxclTxPBdH-fAPMMQetiSrQowf4DOIh5pEFEZFipylJ7c46Pgb4PJqwuB9rCFL1wTrAt49W5qDpdZVQmAXzZZJR4lCTFwR-veuL8Tjlv7tEZPDwmdmf3CtMFlgVWDtZdFs" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-zenith-black/90 via-zenith-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-zenith-purple font-bold tracking-widest text-xs uppercase mb-2">Motion
+                            Graphics</span>
+                        <h4 class="text-2xl font-bold mb-4 text-[#f0f0ee]">Liquid Motion</h4>
+                        <button
+                            class="text-[#f0f0ee] font-bold flex items-center gap-2 hover:text-zenith-purple transition-colors">View
+                            Project →</button>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="group relative overflow-hidden rounded-3xl aspect-square bg-zinc-900">
+                    <img alt="UI/UX Project"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6Olz_nCeSaTck6FCKCsjyzgn396z4dk3l2rkqXUpb5u7tkg1nawgmXepY8bLaprxYEMGvJXA220bNTTlmggsqPLI5W1ljuwmdP8yZ-RJ9zEz5x752KnA3QiCstuFb1zmQ0jk12_sMxDGLX6iXoOQ5v-cX7SYjkaPiHA19YlSNFIrufqXOvxTP2rjmBMKmQHW55rujnVMO_ak3QHBgs1GcXO37-hOMiDL9BjVeTq51OoDWix8sSTXsN7K7_bl4OF67yoZjHTE" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-zenith-black/90 via-zenith-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-blue-400 font-bold tracking-widest text-xs uppercase mb-2">UI/UX Design</span>
+                        <h4 class="text-2xl font-bold mb-4 text-[#f0f0ee]">Zenith Dashboard</h4>
+                        <button
+                            class="text-[#f0f0ee] font-bold flex items-center gap-2 hover:text-blue-400 transition-colors">View
+                            Project →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: Portfolio Preview -->
+    <!-- BEGIN: Process Section -->
+    <section class="py-32 px-6 bg-zenith-dark/50" id="process">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-32">
+                <h2 class="text-sm font-bold tracking-[0.3em] text-[#8a8a8a] uppercase mb-4">Our Process</h2>
+                <h3 class="text-4xl md:text-6xl font-extrabold text-[#f0f0ee]">How We Work</h3>
+            </div>
+            <div class="">
+                <div class="grid md:grid-cols-3 gap-12"><!-- Testimonial 1 -->
+                    <div class="bg-zenith-dark p-10 rounded-3xl border border-[rgba(255,255,255,0.07)] flex flex-col">
+                        <div class="text-zenith-blue mb-6">
+                            <svg class="w-10 h-10 fill-current" viewbox="0 0 24 24">
+                                <path
+                                    d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H16.017C15.4647 8 15.017 8.44772 15.017 9V12C15.017 12.5523 14.5693 13 14.017 13H12.017V21H14.017ZM6.017 21L6.017 18C6.017 16.8954 6.91243 16 8.017 16H11.017C11.5693 16 12.017 15.5523 12.017 15V9C12.017 8.44772 11.5693 8 11.017 8H8.017C7.46472 8 7.017 8.44772 7.017 9V12C7.017 12.5523 6.56929 13 6.017 13H4.017V21H6.017Z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-lg text-[#8a8a8a] italic mb-8">"Zenith Lab took our brand from 'good' to 'industry
+                            leader' in months. Their 3D work is unparalleled."</p>
+                        <div class="mt-auto">
+                            <div class="font-bold text-[#f0f0ee]">Alex Volkov</div>
+                            <div class="text-zenith-blue text-sm uppercase tracking-widest">CEO, VOLTAGE ENERGY</div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="bg-zenith-dark p-10 rounded-3xl border border-[rgba(255,255,255,0.07)] flex flex-col">
+                        <div class="text-zenith-purple mb-6">
+                            <svg class="w-10 h-10 fill-current" viewbox="0 0 24 24">
+                                <path
+                                    d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H16.017C15.4647 8 15.017 8.44772 15.017 9V12C15.017 12.5523 14.5693 13 14.017 13H12.017V21H14.017ZM6.017 21L6.017 18C6.017 16.8954 6.91243 16 8.017 16H11.017C11.5693 16 12.017 15.5523 12.017 15V9C12.017 8.44772 11.5693 8 11.017 8H8.017C7.46472 8 7.017 8.44772 7.017 9V12C7.017 12.5523 6.56929 13 6.017 13H4.017V21H6.017Z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-lg text-[#8a8a8a] italic mb-8">"The level of detail and responsiveness is
+                            something we've never found elsewhere. Truly a high-end partner."</p>
+                        <div class="mt-auto">
+                            <div class="font-bold text-[#f0f0ee]">Sarah Jenkins</div>
+                            <div class="text-zenith-purple text-sm uppercase tracking-widest">Head of Creative, LUXURY
+                                CO.</div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="bg-zenith-dark p-10 rounded-3xl border border-[rgba(255,255,255,0.07)] flex flex-col">
+                        <div class="text-blue-400 mb-6">
+                            <svg class="w-10 h-10 fill-current" viewbox="0 0 24 24">
+                                <path
+                                    d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H16.017C15.4647 8 15.017 8.44772 15.017 9V12C15.017 12.5523 14.5693 13 14.017 13H12.017V21H14.017ZM6.017 21L6.017 18C6.017 16.8954 6.91243 16 8.017 16H11.017C11.5693 16 12.017 15.5523 12.017 15V9C12.017 8.44772 11.5693 8 11.017 8H8.017C7.46472 8 7.017 8.44772 7.017 9V12C7.017 12.5523 6.56929 13 6.017 13H4.017V21H6.017Z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-lg text-[#8a8a8a] italic mb-8">"Cinematic visuals that actually drive conversions.
+                            They understand the bridge between art and commerce."</p>
+                        <div class="mt-auto">
+                            <div class="font-bold text-[#f0f0ee]">Marcus Thorne</div>
+                            <div class="text-blue-400 text-sm uppercase tracking-widest">CMO, NOVA TECH</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: Process Section -->
+    <!-- BEGIN: Testimonials -->
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20 text-center">
+                <h2 class="text-sm font-bold tracking-[0.3em] text-zenith-blue uppercase mb-4">What Clients Say</h2>
+                <h3 class="text-4xl font-extrabold text-[#f0f0ee]">Words from our partners.</h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8"><!-- Testimonial 1 -->
+                <div class="bg-zenith-dark p-10 rounded-3xl border border-[rgba(255,255,255,0.07)] flex flex-col">
+                    <div class="text-zenith-blue mb-6">
+                        <svg class="w-10 h-10 fill-current" viewbox="0 0 24 24">
+                            <path
+                                d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H16.017C15.4647 8 15.017 8.44772 15.017 9V12C15.017 12.5523 14.5693 13 14.017 13H12.017V21H14.017ZM6.017 21L6.017 18C6.017 16.8954 6.91243 16 8.017 16H11.017C11.5693 16 12.017 15.5523 12.017 15V9C12.017 8.44772 11.5693 8 11.017 8H8.017C7.46472 8 7.017 8.44772 7.017 9V12C7.017 12.5523 6.56929 13 6.017 13H4.017V21H6.017Z">
+                            </path>
+                        </svg>
+                    </div>
+                    <p class="text-lg text-[#8a8a8a] italic mb-8">"Zenith Lab took our brand from 'good' to 'industry
+                        leader' in months. Their 3D work is unparalleled."</p>
+                    <div class="mt-auto">
+                        <div class="font-bold text-[#f0f0ee]">Alex Volkov</div>
+                        <div class="text-zenith-blue text-sm uppercase tracking-widest">CEO, VOLTAGE ENERGY</div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-zenith-dark p-10 rounded-3xl border border-[rgba(255,255,255,0.07)] flex flex-col">
+                    <div class="text-zenith-purple mb-6">
+                        <svg class="w-10 h-10 fill-current" viewbox="0 0 24 24">
+                            <path
+                                d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H16.017C15.4647 8 15.017 8.44772 15.017 9V12C15.017 12.5523 14.5693 13 14.017 13H12.017V21H14.017ZM6.017 21L6.017 18C6.017 16.8954 6.91243 16 8.017 16H11.017C11.5693 16 12.017 15.5523 12.017 15V9C12.017 8.44772 11.5693 8 11.017 8H8.017C7.46472 8 7.017 8.44772 7.017 9V12C7.017 12.5523 6.56929 13 6.017 13H4.017V21H6.017Z">
+                            </path>
+                        </svg>
+                    </div>
+                    <p class="text-lg text-[#8a8a8a] italic mb-8">"The level of detail and responsiveness is something
+                        we've never found elsewhere. Truly a high-end partner."</p>
+                    <div class="mt-auto">
+                        <div class="font-bold text-[#f0f0ee]">Sarah Jenkins</div>
+                        <div class="text-zenith-purple text-sm uppercase tracking-widest">Head of Creative, LUXURY CO.
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-zenith-dark p-10 rounded-3xl border border-[rgba(255,255,255,0.07)] flex flex-col">
+                    <div class="text-blue-400 mb-6">
+                        <svg class="w-10 h-10 fill-current" viewbox="0 0 24 24">
+                            <path
+                                d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H16.017C15.4647 8 15.017 8.44772 15.017 9V12C15.017 12.5523 14.5693 13 14.017 13H12.017V21H14.017ZM6.017 21L6.017 18C6.017 16.8954 6.91243 16 8.017 16H11.017C11.5693 16 12.017 15.5523 12.017 15V9C12.017 8.44772 11.5693 8 11.017 8H8.017C7.46472 8 7.017 8.44772 7.017 9V12C7.017 12.5523 6.56929 13 6.017 13H4.017V21H6.017Z">
+                            </path>
+                        </svg>
+                    </div>
+                    <p class="text-lg text-[#8a8a8a] italic mb-8">"Cinematic visuals that actually drive conversions.
+                        They understand the bridge between art and commerce."</p>
+                    <div class="mt-auto">
+                        <div class="font-bold text-[#f0f0ee]">Marcus Thorne</div>
+                        <div class="text-blue-400 text-sm uppercase tracking-widest">CMO, NOVA TECH</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: Testimonials -->
+    <!-- BEGIN: Final CTA -->
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-gradient-to-r from-zenith-blue to-zenith-purple rounded-[3rem] p-12 md:p-24 text-center">
+                <h2 class="text-4xl md:text-7xl font-extrabold mb-4 text-[#f0f0ee]">Ready to Build <br /> Something Great?
+                </h2>
+                <p class="text-[#8a8a8a] text-xl mb-12">Let's turn your vision into reality.</p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <button
+                        class="bg-zenith-dark text-[#f0f0ee] px-12 py-6 rounded-full font-bold text-lg hover:bg-zenith-black hover:text-[#f0f0ee] transition-all transform hover:scale-105">
+                        Start a Project
+                    </button>
+                    <button
+                        class="bg-transparent border-2 border-[rgba(255,255,255,0.07)] text-[#f0f0ee] px-12 py-6 rounded-full font-bold text-lg hover:bg-zenith-dark hover:text-[#f0f0ee] transition-all">
+                        View Our Work
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: Final CTA -->
+    <!-- BEGIN: Footer -->
+    <footer class="bg-zenith-black border-t border-[rgba(255,255,255,0.07)] pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-16 mb-24">
+                <!-- Logo Column -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="text-2xl font-extrabold tracking-tighter mb-8">ZENITH<span
+                            class="text-zenith-blue">LAB</span></div>
+                    <p class="text-[#8a8a8a] leading-relaxed mb-8">Pushing the boundaries of the digital frontier, one
+                        pixel at a time.</p>
+                    <div class="flex space-x-6">
+                        <a class="text-[#8a8a8a] hover:text-[#f0f0ee] transition-colors" href="#">Twitter</a>
+                        <a class="text-[#8a8a8a] hover:text-[#f0f0ee] transition-colors" href="#">Instagram</a>
+                        <a class="text-[#8a8a8a] hover:text-[#f0f0ee] transition-colors" href="#">LinkedIn</a>
+                    </div>
+                </div>
+                <!-- Nav Columns -->
+                <div>
+                    <h5 class="font-bold uppercase tracking-widest text-xs mb-8 text-[#f0f0ee]">Studio</h5>
+                    <ul class="space-y-4 text-[#8a8a8a]">
+                        <li><a class="hover:text-zenith-blue transition-colors" href="#">About Us</a></li>
+                        <li><a class="hover:text-zenith-blue transition-colors" href="#">Our Work</a></li>
+                        <li><a class="hover:text-zenith-blue transition-colors" href="#">Services</a></li>
+                        <li><a class="hover:text-zenith-blue transition-colors" href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold uppercase tracking-widest text-xs mb-8 text-[#f0f0ee]">Resources</h5>
+                    <ul class="space-y-4 text-[#8a8a8a]">
+                        <li><a class="hover:text-zenith-purple transition-colors" href="#">Client Log-in</a></li>
+                        <li><a class="hover:text-zenith-purple transition-colors" href="#">Help Center</a></li>
+                        <li><a class="hover:text-zenith-purple transition-colors" href="#">Privacy Policy</a></li>
+                        <li><a class="hover:text-zenith-purple transition-colors" href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <!-- Newsletter -->
+                <div>
+                    <h5 class="font-bold uppercase tracking-widest text-xs mb-8 text-[#f0f0ee]">Join the Newsletter</h5>
+                    <p class="text-sm text-[#8a8a8a] mb-6">Insights on design, tech, and the future of creative studios.
+                    </p>
+                    <form class="flex flex-col space-y-3">
+                        <input
+                            class="bg-zenith-dark border-[rgba(255,255,255,0.07)] rounded-xl px-4 py-3 text-[#f0f0ee] focus:border-zenith-blue focus:ring-zenith-blue transition-all"
+                            placeholder="Email address" type="email" />
+                        <button
+                            class="bg-zenith-dark text-[#f0f0ee] font-bold py-3 rounded-xl hover:bg-zenith-blue hover:text-[#f0f0ee] transition-all">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-[rgba(255,255,255,0.07)] flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[#8a8a8a] text-sm">© 2023 Zenith Lab Creative Studio. All rights reserved.</p>
+                <div class="flex items-center gap-8 text-sm text-[#8a8a8a]">
+                    <span>San Francisco, CA</span>
+                    <span>Tokyo, Japan</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- END: Footer -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/transitions.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/chat.js"></script>
+    <div id="chat-widget-btn"
+        style="position:fixed;bottom:32px;right:32px;z-index:9999;width:56px;height:56px;background:linear-gradient(135deg,#6C3BFF,#00C2FF);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 32px rgba(108,59,255,0.4);">
+        <i class="fa-solid fa-comment" style="color:var(--text-primary);font-size:22px;"></i>
+        <span id="chat-badge"
+            style="display:none;position:absolute;top:-4px;right:-4px;background:red;color:var(--text-primary);border-radius:50%;width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;">1</span>
+    </div>
+    <div id="chat-widget-panel"
+        style="display:none;position:fixed;bottom:100px;right:32px;z-index:9999;width:340px;height:480px;background:var(--bg-secondary);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.25);flex-direction:column;overflow:hidden;">
+        <div
+            style="background:linear-gradient(135deg,#6C3BFF,#00C2FF);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:var(--text-primary);font-weight:700;font-size:15px;">Chat with Zenith Lab</span>
+            <button id="chat-close-btn"
+                style="background:none;border:none;color:var(--text-primary);font-size:20px;cursor:pointer;">×</button>
+        </div>
+        <div id="chat-messages"
+            style="flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;">
+            <input id="chat-input" placeholder="Type a message..."
+                style="flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:999px;outline:none;font-size:14px;background:var(--bg-elevated);color:var(--text-primary);" />
+            <button id="chat-send"
+                style="background:linear-gradient(135deg,#6C3BFF,#00C2FF);color:var(--text-primary);border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:16px;">➤</button>
+        </div>
+    </div>
+</body>
+
+</html>
+
+
+
+

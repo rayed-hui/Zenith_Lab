@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenith Admin | Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .reveal-up {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="h-full bg-[#111114] font-['Inter'] text-[#f0f0ee] flex items-center justify-center p-6">
+  <div
+    class="w-full max-w-4xl grid md:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl bg-[#18181c] border border-[rgba(255,255,255,0.07)]">
+    <aside class="hidden md:flex flex-col justify-between bg-[#111114] text-[#f0f0ee] p-10 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-[#6C3BFF]/35 to-transparent"></div>
+      <div class="relative z-10">
+        <a href="../index.html" class="font-['Syne'] font-bold text-3xl flex items-center gap-3"><i
+            class="fa-solid fa-cube text-[#00C2FF]"></i> Zenith Lab</a>
+      </div>
+      <div class="relative z-10">
+        <h1 class="font-['Syne'] text-4xl font-bold leading-tight">Admin Control Center</h1>
+        <p class="text-[#8a8a8a] mt-4">Sign in as Owner or Staff to manage portfolio, store assets, orders, and client
+          communication.</p>
+      </div>
+    </aside>
+
+    <main class="p-8 md:p-10">
+      <h2 class="font-['Syne'] text-3xl font-bold mb-1">Sign In</h2>
+      <p class="text-[#555558] mb-8">Use demo credentials to access the admin workspace.</p>
+
+      <form id="admin-login-form" class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold mb-2">Role</label>
+          <select id="admin-role" class="w-full rounded-xl border-[rgba(255,255,255,0.07)] bg-[#1f1f24]">
+            <option value="owner">Owner</option>
+            <option value="staff">Staff</option>
+          </select>
+          <p id="admin-hint" class="text-xs text-[#555558] mt-2 italic">Demo: owner@zenithlab.studio / password123</p>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Email</label>
+          <input id="admin-email" type="email" class="w-full rounded-xl border-[rgba(255,255,255,0.07)] bg-[#1f1f24]"
+            value="owner@zenithlab.studio" required>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">Password</label>
+          <input id="admin-password" type="password" class="w-full rounded-xl border-[rgba(255,255,255,0.07)] bg-[#1f1f24]"
+            value="password123" required>
+        </div>
+
+        <p id="admin-login-error" class="text-sm text-rose-600 hidden"></p>
+
+        <button type="submit"
+          class="w-full rounded-xl bg-gradient-to-r from-[#6C3BFF] to-[#00C2FF] text-[#f0f0ee] font-bold py-3.5">Access
+          Admin Workspace</button>
+      </form>
+
+      <p class="text-xs text-[#555558] mt-6">Owner-only pages will display Access Denied if you log in as Staff.</p>
+      <a href="../index.html"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-[#555558] hover:text-[#6C3BFF] mt-6"><i
+          class="fa-solid fa-arrow-left"></i> Back to website</a>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script>
+    ZenithPortalAuth.ready().then(async () => {
+    const USERS = {
+      owner: { email: 'owner@zenithlab.studio', password: 'password123', name: 'Studio Owner' },
+      staff: { email: 'staff@zenithlab.studio', password: 'staff123', name: 'Operations Staff' }
+    };
+
+    const roleSelect = document.getElementById('admin-role');
+    const emailInput = document.getElementById('admin-email');
+    const passwordInput = document.getElementById('admin-password');
+    const errorEl = document.getElementById('admin-login-error');
+    const hintEl = document.getElementById('admin-hint');
+    const form = document.getElementById('admin-login-form');
+
+    // Auto-fill hint based on role
+    roleSelect.addEventListener('change', () => {
+      const u = USERS[roleSelect.value];
+      hintEl.textContent = `Demo: ${u.email} / ${u.password}`;
+      emailInput.value = u.email;
+      passwordInput.value = u.password;
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const role = roleSelect.value;
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+      const expected = USERS[role];
+
+      if (!expected || email !== expected.email || password !== expected.password) {
+        errorEl.textContent = `Invalid ${role} credentials.`;
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      errorEl.classList.add('hidden');
+      ZenithPortalAuth.loginAdmin({ email, password, role, name: expected.name });
+      if (role === 'staff') ZenithPortalAuth.loginStaff({ email, password, name: expected.name });
+
+      // Role-based routing
+      window.location.href = role === 'owner' ? '../owner/dashboard.html' : '../staff/dashboard.html';
+    });
+    });
+  </script>
+</body>
+
+</html>
+
+
+
+

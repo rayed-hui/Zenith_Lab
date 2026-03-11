@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Manager | Zenith Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+    <style>
+        body { opacity: 1 !important; visibility: visible !important; }
+        .reveal-up { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="brand"><i class="fa-solid fa-cube" style="color:var(--primary)"></i> Zenith Admin</div>
+      <nav class="sidebar-nav">
+        <p class="sidebar-group">Overview</p>
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+        <a href="analytics.html" class="nav-link"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+        <a href="messages.html" class="nav-link"><i class="fa-solid fa-inbox"></i> Messages <span
+            class="badge">0</span></a>
+
+        <p class="sidebar-group">Management</p>
+        <a href="portfolio-manager.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+        <a href="store-manager.html" class="nav-link"><i class="fa-solid fa-store"></i> Store Assets</a>
+        <a href="orders.html" class="nav-link"><i class="fa-solid fa-bag-shopping"></i> Orders</a>
+        <a href="testimonials-manager.html" class="nav-link"><i class="fa-solid fa-quote-left"></i> Testimonials</a>
+        <a href="blog-manager.html" class="nav-link active"><i class="fa-solid fa-pen-nib"></i> Blog Manager</a>
+
+        <p class="sidebar-group">Owner</p>
+        <a href="team-manager.html" class="nav-link"><i class="fa-solid fa-users"></i> Team Manager</a>
+        <a href="staff-accounts.html" class="nav-link"><i class="fa-solid fa-user-shield"></i> Staff Accounts</a>
+
+        <p class="sidebar-group">System</p>
+        <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i> Settings</a>
+        <button class="nav-link" style="width:100%; border:0; text-align:left; background:transparent;"
+          onclick="ZenithAdmin.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+      </nav>
+    </aside>
+
+    <section class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-title">Blog Editor</div>
+        <div class="topbar-actions">
+          <span class="notification-meta"><strong data-admin-name></strong> (<span data-admin-role></span>)</span>
+          <a href="../blog.html" target="_blank" class="btn btn-outline" style="text-decoration:none;">View Blog</a>
+          <div class="notif-anchor">
+            <button id="admin-notif-btn" class="icon-btn"><i class="fa-solid fa-bell"></i><span id="admin-notif-unread"
+                class="unread-pill">0</span></button>
+            <div id="admin-notif-dropdown" class="notification-dropdown">
+              <div class="notification-item"><strong>Notifications</strong></div>
+              <div id="notification-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content" id="page-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <h2 style="font-family:'Syne', sans-serif; font-size:1.4rem; margin:0;">All Articles</h2>
+          <button class="btn btn-primary" id="open-post-modal"
+            data-log-action="Opened" data-log-item="New Article Editor"><i class="fa-solid fa-pen-to-square"></i> Draft
+            New Article</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Views</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="blog-posts-body">
+              <tr>
+                <td>
+                  <strong>The Future of Generative UI</strong>
+                  <div class="text-xs text-[#555558] max-w-[280px] truncate mt-1">Exploring how AI is reshaping the way
+                    we approach personalized user interfaces in modern web development.</div>
+                </td>
+                <td><span class="badge" style="background:#f3e8ff; color:#7e22ce;">Tech</span></td>
+                <td><span class="badge badge-success">Published</span></td>
+                <td class="font-mono text-sm">Oct 24, 2024</td>
+                <td>1,204</td>
+                <td style="text-align:right;">
+                  <button class="icon-btn" style="width:1.8rem; height:1.8rem; font-size:0.75rem;" title="Edit Post"><i
+                      class="fa-solid fa-pen"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Minimalism vs. Brutalism</strong>
+                  <div class="text-xs text-[#555558] max-w-[280px] truncate mt-1">A deep dive into balancing bold
+                    experimental layouts with user-centric clean aesthetics for high-end brands.</div>
+                </td>
+                <td><span class="badge" style="background:#dcfce7; color:#15803d;">Design</span></td>
+                <td><span class="badge badge-success">Published</span></td>
+                <td class="font-mono text-sm">Oct 18, 2024</td>
+                <td>3,450</td>
+                <td style="text-align:right;">
+                  <button class="icon-btn" style="width:1.8rem; height:1.8rem; font-size:0.75rem;" title="Edit Post"><i
+                      class="fa-solid fa-pen"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Shader Integration Secrets</strong>
+                  <div class="text-xs text-[#555558] max-w-[280px] truncate mt-1">Our studio workflow for porting
+                    complex blender materials to three js raw shaders.</div>
+                </td>
+                <td><span class="badge" style="background:#fce7f3; color:#be185d;">Dev</span></td>
+                <td><span class="badge badge-warning">Draft</span></td>
+                <td class="font-mono text-sm">Working</td>
+                <td>0</td>
+                <td style="text-align:right;">
+                  <button class="icon-btn" style="width:1.8rem; height:1.8rem; font-size:0.75rem;" title="Edit Post"
+                    onclick="document.getElementById('post-modal').classList.add('open')"><i
+                      class="fa-solid fa-pen"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Post Editor Modal -->
+        <div id="post-modal" class="modal-backdrop z-[200]">
+          <div class="modal" style="width:min(94vw, 840px);">
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; border-bottom:1px solid var(--line); padding-bottom:1rem;">
+              <h3 style="margin:0; font-family:'Syne', sans-serif;">Full Post Editor</h3>
+              <div style="display:flex; gap:0.5rem;">
+                <button type="button" class="btn btn-outline" id="discard-post-btn">Discard</button>
+                <button type="button" class="btn btn-primary" id="save-post-btn">Save
+                  Draft</button>
+              </div>
+            </div>
+
+            <form id="blog-form">
+              <input type="text" placeholder="Article Title (e.g. 5 Principles of Motion)"
+                id="bp-title" class="font-['Syne'] text-3xl font-bold mb-4 border-none shadow-none px-0 bg-transparent"
+                style="outline:none!important;" required>
+
+              <div class="grid grid-3" style="margin-bottom:1rem; gap:1rem;">
+                <div>
+                  <label
+                    class="block text-xs font-semibold uppercase tracking-widest text-[#555558] mb-2">Category</label>
+                  <select class="text-sm" id="bp-category">
+                    <option value="Tech">Tech</option>
+                    <option value="Design">Design</option>
+                    <option value="Dev">Dev</option>
+                    <option value="Studio">Studio Updates</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-widest text-[#555558] mb-2">Cover Image
+                    URL</label>
+                  <input type="url" id="bp-image" placeholder="https://" class="text-sm" required>
+                </div>
+                <div>
+                  <label
+                    class="block text-xs font-semibold uppercase tracking-widest text-[#555558] mb-2">Status</label>
+                  <select class="text-sm" id="bp-status">
+                    <option value="draft">Draft (Hidden)</option>
+                    <option value="published">Published (Live)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="border border-[rgba(255,255,255,0.07)] rounded-xl overflow-hidden mt-6">
+                <!-- Mock Toolbar -->
+                <div class="bg-dark border-b border-[rgba(255,255,255,0.07)] p-2 flex gap-2">
+                  <button type="button" class="icon-btn"
+                    style="width:2rem; height:2rem; border-radius:0.4rem; border:none; background:transparent;"><i
+                      class="fa-solid fa-bold"></i></button>
+                  <button type="button" class="icon-btn"
+                    style="width:2rem; height:2rem; border-radius:0.4rem; border:none; background:transparent;"><i
+                      class="fa-solid fa-italic"></i></button>
+                  <button type="button" class="icon-btn"
+                    style="width:2rem; height:2rem; border-radius:0.4rem; border:none; background:transparent;"><i
+                      class="fa-solid fa-link"></i></button>
+                  <div style="width:1px; background:var(--line); margin:0 0.2rem;"></div>
+                  <button type="button" class="icon-btn"
+                    style="width:2rem; height:2rem; border-radius:0.4rem; border:none; background:transparent;"><i
+                      class="fa-solid fa-list-ul"></i></button>
+                  <button type="button" class="icon-btn"
+                    style="width:2rem; height:2rem; border-radius:0.4rem; border:none; background:transparent;"><i
+                      class="fa-solid fa-list-ol"></i></button>
+                  <button type="button" class="icon-btn"
+                    style="width:2rem; height:2rem; border-radius:0.4rem; border:none; background:transparent;"><i
+                      class="fa-solid fa-image"></i></button>
+                </div>
+                <!-- Mock Editor area -->
+                <textarea rows="16" id="bp-content" placeholder="Start writing your article in markdown or rich text..."
+                  class="border-none resize-none font-mono text-sm leading-relaxed" style="box-shadow:none!important;"
+                  required></textarea>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </main>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    ZenithPortalAuth.ready().then(async () => {
+    if(!ZenithPortalAuth.isAdminLoggedIn()){window.location.replace('login.html');return;}
+    const blogBody = document.getElementById('blog-posts-body');
+    const postModal = document.getElementById('post-modal');
+    const blogForm = document.getElementById('blog-form');
+    let blogPosts = [];
+    let activePostId = null;
+
+    function esc(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isPublished(post) {
+      if (typeof post.published === 'boolean') return post.published;
+      if (typeof post.status === 'string') return post.status.toLowerCase() === 'published';
+      return false;
+    }
+
+    function formatDate(dateValue) {
+      const parsed = new Date(dateValue || Date.now());
+      if (Number.isNaN(parsed.getTime())) return 'N/A';
+      return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function makeExcerpt(text) {
+      const stripped = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!stripped) return 'No excerpt yet.';
+      return stripped.length > 120 ? `${stripped.slice(0, 120)}...` : stripped;
+    }
+
+    function openPostModal(post) {
+      activePostId = post ? post.id : null;
+      blogForm.reset();
+
+      document.getElementById('bp-title').value = post ? (post.title || '') : '';
+      document.getElementById('bp-category').value = post ? ((post.category || (post.tags && post.tags[0])) || 'Tech') : 'Tech';
+      document.getElementById('bp-image').value = post ? (post.imageUrl || '') : '';
+      document.getElementById('bp-status').value = post && isPublished(post) ? 'published' : 'draft';
+      document.getElementById('bp-content').value = post ? (post.content || '') : '';
+      postModal.classList.add('open');
+    }
+
+    function closePostModal() {
+      activePostId = null;
+      postModal.classList.remove('open');
+    }
+
+    async function loadPosts() {
+      blogBody.innerHTML = Array.from({ length: 5 }).map(() => `
+        <tr class="animate-pulse">
+          <td><div style="height:12px;background:#1f1f24;border-radius:6px;width:70%;margin-bottom:8px;"></div><div style="height:10px;background:#18181c;border-radius:6px;width:90%;"></div></td>
+          <td><div style="height:20px;background:#18181c;border-radius:999px;width:56px;"></div></td>
+          <td><div style="height:20px;background:#18181c;border-radius:999px;width:72px;"></div></td>
+          <td><div style="height:12px;background:#1f1f24;border-radius:6px;width:84px;"></div></td>
+          <td><div style="height:12px;background:#1f1f24;border-radius:6px;width:40px;"></div></td>
+          <td></td>
+        </tr>
+      `).join('');
+      blogPosts = await ZenithSupabase.getRows('blog_posts', {
+        orderBy: 'date',
+        ascending: false
+      });
+      renderPosts();
+    }
+
+    async function editPost(id) {
+      let post = blogPosts.find((item) => String(item.id) === String(id)) || null;
+      if (!post) {
+        post = await ZenithSupabase.getRowById('blog_posts', id);
+      }
+      if (!post) return;
+      openPostModal(post);
+    }
+
+    async function removePost(id) {
+      if (!confirm('Delete this article?')) return;
+      await ZenithSupabase.deleteRow('blog_posts', id);
+      if (window.ZenithAdmin) ZenithAdmin.logAction('Deleted', 'Blog Post');
+      await loadPosts();
+    }
+
+    async function togglePostStatus(id) {
+      const post = blogPosts.find((item) => String(item.id) === String(id));
+      if (!post) return;
+      const next = !isPublished(post);
+      await ZenithSupabase.updateRow('blog_posts', id, {
+        published: next,
+        status: next ? 'published' : 'draft'
+      });
+      if (window.ZenithAdmin) ZenithAdmin.logAction(next ? 'Published' : 'Drafted', post.title || 'Blog Post');
+      await loadPosts();
+    }
+
+    async function savePost() {
+      if (!blogForm.reportValidity()) return;
+
+      const title = document.getElementById('bp-title').value.trim();
+      const category = document.getElementById('bp-category').value;
+      const imageUrl = document.getElementById('bp-image').value.trim();
+      const status = document.getElementById('bp-status').value;
+      const content = document.getElementById('bp-content').value.trim();
+      const payload = {
+        title,
+        category,
+        imageUrl,
+        content,
+        excerpt: makeExcerpt(content),
+        tags: [category],
+        published: status === 'published',
+        status,
+        date: new Date().toISOString().slice(0, 10)
+      };
+
+      if (activePostId) {
+        await ZenithSupabase.updateRow('blog_posts', activePostId, payload);
+        if (window.ZenithAdmin) ZenithAdmin.logAction('Updated', `Blog: ${title}`);
+      } else {
+        await ZenithSupabase.insertRow('blog_posts', payload);
+        if (window.ZenithAdmin) ZenithAdmin.logAction('Created', `Blog: ${title}`);
+      }
+
+      if (window.ZenithAdmin) ZenithAdmin.pushNotification('Blog post saved.');
+      closePostModal();
+      await loadPosts();
+    }
+
+    function renderPosts() {
+      if (!blogBody) return;
+      if (!blogPosts.length) {
+        blogBody.innerHTML = '<tr><td colspan="6" style="padding:2rem;text-align:center;color:#8a8a8a;">No blog posts added yet</td></tr>';
+        return;
+      }
+      blogBody.innerHTML = blogPosts.map((post) => {
+        const published = isPublished(post);
+        const badgeClass = published ? 'badge badge-success' : 'badge badge-warning';
+        const badgeLabel = published ? 'Published' : 'Draft';
+        const category = post.category || (post.tags && post.tags[0]) || 'Tech';
+        return `
+          <tr>
+            <td>
+              <strong>${esc(post.title || 'Untitled')}</strong>
+              <div class="text-xs text-[#555558] max-w-[280px] truncate mt-1">${esc(post.excerpt || makeExcerpt(post.content))}</div>
+            </td>
+            <td><span class="badge" style="background:#f3e8ff; color:#7e22ce;">${esc(category)}</span></td>
+            <td><span class="${badgeClass}">${badgeLabel}</span></td>
+            <td class="font-mono text-sm">${formatDate(post.date || post.createdAt)}</td>
+            <td>${Number(post.views || 0)}</td>
+            <td style="text-align:right; display:flex; gap:0.4rem; justify-content:flex-end;">
+              <button class="icon-btn" style="width:1.8rem; height:1.8rem; font-size:0.75rem;" title="Edit Post" onclick="editPost('${esc(post.id)}')"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn" style="width:1.8rem; height:1.8rem; font-size:0.75rem;" title="Toggle Status" onclick="togglePostStatus('${esc(post.id)}')"><i class="fa-solid fa-toggle-${published ? 'on' : 'off'}"></i></button>
+              <button class="icon-btn" style="width:1.8rem; height:1.8rem; font-size:0.75rem; color:#dc2626;" title="Delete Post" onclick="removePost('${esc(post.id)}')"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.editPost = editPost;
+    window.togglePostStatus = togglePostStatus;
+    window.removePost = removePost;
+
+    document.getElementById('open-post-modal').addEventListener('click', () => openPostModal(null));
+    document.getElementById('discard-post-btn').addEventListener('click', closePostModal);
+    document.getElementById('save-post-btn').addEventListener('click', savePost);
+
+    await loadPosts();
+    });
+  </script>
+</body>
+
+</html>
+
+

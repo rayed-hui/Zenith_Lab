@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Hub | Zenith Client Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-dark font-['Inter'] text-[#f0f0ee] flex h-screen overflow-hidden antialiased">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-light border-r border-[rgba(255,255,255,0.07)] hidden md:flex flex-col shrink-0 fixed inset-y-0 left-0 z-20">
+    <div class="p-8 border-b border-[rgba(255,255,255,0.07)]">
+      <a href="../index.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-dark rounded flex items-center justify-center text-[#f0f0ee] text-sm">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <span class="font-syne font-bold text-xl tracking-tight">Zenith Lab</span>
+      </a>
+    </div>
+
+    <nav class="flex-1 p-6 space-y-2">
+      <a href="index.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+        <i class="fa-solid fa-house group-hover:text-primary transition-colors"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="project.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl bg-elevated text-[#f0f0ee] font-bold transition-all">
+        <i class="fa-solid fa-layer-group text-primary"></i>
+        <span>Project Hub</span>
+      </a>
+      <a href="messages.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+        <i class="fa-solid fa-comment group-hover:text-primary transition-colors"></i>
+        <span>Messages</span>
+      </a>
+      <a href="downloads.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+        <i class="fa-solid fa-box-archive group-hover:text-primary transition-colors"></i>
+        <span>Deliverables</span>
+      </a>
+    </nav>
+
+    <div class="p-6 border-t border-[rgba(255,255,255,0.07)]">
+      <button onclick="(async()=>{await ZenithPortalAuth.logoutClient(); window.location.href='login.html';})()"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 font-bold w-full transition-all">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content Wrapper -->
+  <div class="flex-1 md:ml-64 flex flex-col min-h-screen overflow-hidden">
+    <header
+      class="bg-light border-b border-[rgba(255,255,255,0.07)] h-[74px] flex items-center justify-between px-6 md:px-10 shrink-0 z-10 w-full">
+      <h1 class="font-syne text-xl font-bold">Project Hub</h1>
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+          <span id="client-initials-header">S</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="project-layout" class="flex-1 flex flex-col lg:flex-row overflow-hidden invisible">
+
+      <!-- Project Board -->
+      <div class="flex-1 overflow-y-auto p-6 md:p-10 hide-scrollbar">
+        <div class="max-w-5xl">
+          <div class="mb-12">
+            <h2 id="project-title-h2" class="text-3xl font-syne font-black text-[#f0f0ee] mb-2">Project Name</h2>
+            <div class="flex items-center gap-3">
+              <span id="project-status-badge"
+                class="px-3 py-1 bg-emerald-100 text-emerald-700 text-[10px] uppercase font-black tracking-widest rounded-full">In
+                Progress</span>
+              <span class="text-[#555558]">|</span>
+              <p class="text-sm text-[#555558] font-medium">Due: <span id="project-due-date" class="text-[#8a8a8a]">Dec
+                  15, 2024</span></p>
+            </div>
+          </div>
+
+          <div id="project-content-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <!-- Folders / Phases -->
+            <div class="bg-light p-6 rounded-3xl border border-[rgba(255,255,255,0.07)] shadow-sm flex flex-col justify-between">
+              <div>
+                <i class="fa-solid fa-folder-open text-3xl text-[#555558] mb-4"></i>
+                <h3 class="font-bold text-[#f0f0ee] mb-1">Phase 1: Discovery</h3>
+                <p class="text-xs text-[#555558]">Strategy & Research</p>
+              </div>
+              <span class="mt-6 text-[10px] font-black uppercase text-emerald-500 flex items-center gap-1.5"><i
+                  class="fa-solid fa-circle-check"></i> Complete</span>
+            </div>
+            <div class="bg-elevated p-6 rounded-3xl border border-[rgba(255,255,255,0.07)] shadow-2xl flex flex-col justify-between">
+              <div>
+                <i class="fa-solid fa-folder-open text-3xl text-primary mb-4"></i>
+                <h3 class="font-bold text-[#f0f0ee] mb-1">Phase 2: Visual ID</h3>
+                <p class="text-xs text-[#555558]">Current Focus</p>
+              </div>
+              <div class="mt-6">
+                <div class="w-full bg-light/10 rounded-full h-1 mb-2">
+                  <div class="bg-primary h-1 rounded-full" style="width: 75%"></div>
+                </div>
+                <span class="text-[10px] font-black uppercase text-[#8a8a8a]">75% Done</span>
+              </div>
+            </div>
+            <div
+              class="bg-light p-6 rounded-3xl border border-[rgba(255,255,255,0.07)] shadow-sm flex flex-col justify-between opacity-50">
+              <div>
+                <i class="fa-solid fa-folder text-3xl text-[#555558] mb-4"></i>
+                <h3 class="font-bold text-[#555558] mb-1">Phase 3: Motion</h3>
+                <p class="text-xs text-[#555558]">Not Started</p>
+              </div>
+              <span class="mt-6 text-[10px] font-black uppercase text-[#555558]">Queued</span>
+            </div>
+          </div>
+
+          <h3 class="font-bold text-lg text-[#f0f0ee] mb-6 flex items-center gap-2"><i
+              class="fa-solid fa-bolt text-primary"></i> Live Activity</h3>
+          <div id="activity-list" class="space-y-4">
+            <!-- dynamic activity items -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Comments Sidebar -->
+      <aside class="w-full lg:w-[380px] bg-light border-l border-[rgba(255,255,255,0.07)] flex flex-col shrink-0">
+        <div class="p-6 border-b border-[rgba(255,255,255,0.07)] bg-dark/50 flex justify-between items-center">
+          <h3 class="font-bold text-[#f0f0ee]">Project Comments</h3>
+          <span class="bg-primary/10 text-primary text-[10px] font-black px-2 py-0.5 rounded-full">3 NEW</span>
+        </div>
+
+        <div id="comment-stream" class="flex-1 overflow-y-auto p-6 space-y-6 hide-scrollbar flex flex-col">
+          <!-- Comments here -->
+        </div>
+
+        <div class="p-6 border-t border-[rgba(255,255,255,0.07)]">
+          <div class="relative group">
+            <textarea id="comment-input" rows="2" placeholder="Write a comment..."
+              class="w-full bg-dark border border-[rgba(255,255,255,0.07)] rounded-2xl p-4 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none pr-12"></textarea>
+            <button id="send-comment"
+              class="absolute bottom-4 right-4 text-[#555558] hover:text-primary transition-colors">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script>
+    ZenithPortalAuth.ready().then(async () => {
+      if (!ZenithPortalAuth.isClientLoggedIn()) {
+        window.location.replace('login.html');
+        return;
+      }
+      const clientName = ZenithPortalAuth.getClientName();
+      const email = ZenithPortalAuth.getClientEmail();
+      const params = new URLSearchParams(window.location.search);
+      const projectId = params.get('id');
+      document.getElementById('client-initials-header').textContent = clientName.charAt(0);
+      document.getElementById('activity-list').innerHTML = Array.from({ length: 4 }).map(() => '<div class="animate-pulse p-5 bg-light border border-[rgba(255,255,255,0.07)] rounded-3xl"><div style="height:12px;background:#1f1f24;border-radius:6px;width:65%;margin-bottom:8px;"></div><div style="height:10px;background:#18181c;border-radius:6px;width:40%;"></div></div>').join('');
+      document.getElementById('comment-stream').innerHTML = Array.from({ length: 3 }).map(() => '<div class="animate-pulse p-3 bg-dark rounded-2xl"><div style="height:10px;background:#1f1f24;border-radius:6px;width:85%;"></div></div>').join('');
+
+      let activeProject = null;
+      if (projectId) {
+        const byId = await ZenithSupabase.getRows('client_projects', {
+          filters: { id: projectId, client_email: email },
+          limit: 1
+        });
+        activeProject = byId[0] || null;
+      }
+
+      if (!activeProject) {
+        const projects = await ZenithSupabase.getRows('client_projects', {
+          filters: { client_email: email },
+          orderBy: 'createdAt',
+          ascending: false
+        });
+        activeProject = projects[0] || null;
+      }
+
+      if (activeProject) {
+        document.getElementById('project-title-h2').textContent = activeProject.title;
+        document.getElementById('project-status-badge').textContent = activeProject.status;
+        document.getElementById('project-due-date').textContent = new Date(activeProject.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+        // Render Activity
+        const activityList = document.getElementById('activity-list');
+        activityList.innerHTML = activeProject.updates.map((u, i) => `
+          <div class="flex gap-4 p-5 bg-light border border-[rgba(255,255,255,0.07)] rounded-3xl shadow-sm hover:border-primary/20 transition-all group">
+            <div class="w-10 h-10 rounded-2xl bg-dark flex items-center justify-center text-primary/40 group-hover:bg-primary group-hover:text-[#f0f0ee] transition-all shrink-0">
+               <i class="fa-solid fa-check-circle"></i>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-[#f0f0ee] mb-1">${u}</p>
+              <p class="text-xs text-[#555558]">Verified by Julian &bull; ${i + 1} day ago</p>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        document.getElementById('project-title-h2').textContent = 'No active projects yet';
+        document.getElementById('project-status-badge').textContent = 'Waiting';
+        document.getElementById('project-due-date').textContent = '--';
+        document.getElementById('activity-list').innerHTML = '<div class="bg-light border border-[rgba(255,255,255,0.07)] rounded-3xl p-6 text-[#555558]">No active projects yet</div>';
+      }
+
+      // Render Comments (Mock)
+      const stream = document.getElementById('comment-stream');
+      const comments = [
+        { name: 'Julian Vane', from: 'team', time: '10:30 AM', text: 'Hi Sophia, the initial concepts for the brand refresh have been uploaded to the downloads section.' },
+        { name: 'Sophia Miller', from: 'client', time: '11:15 AM', text: 'Thanks Julian! I will take a look this afternoon with the team.' },
+        { name: 'David Bo', from: 'team', time: '02:04 PM', text: 'Motion v1 is almost ready. Will post an update tomorrow.' }
+      ];
+
+      function renderComments() {
+        stream.innerHTML = comments.map(c => {
+          const isClient = c.from === 'client';
+          return `
+            <div class="flex gap-4 ${isClient ? 'flex-row-reverse' : ''}">
+               <div class="w-8 h-8 rounded-full ${isClient ? 'bg-primary' : 'bg-elevated'} text-[#f0f0ee] flex items-center justify-center text-[10px] font-black shrink-0 shadow-sm uppercase">${c.name.charAt(0)}</div>
+               <div class="flex flex-col ${isClient ? 'items-end' : 'items-start'}">
+                 <div class="p-3.5 text-xs leading-relaxed ${isClient ? 'bg-primary text-[#f0f0ee] rounded-2xl rounded-tr-none' : 'bg-light border border-[rgba(255,255,255,0.07)] text-[#8a8a8a] rounded-2xl rounded-tl-none shadow-sm'}">
+                   ${c.text}
+                 </div>
+                 <span class="text-[9px] font-black text-[#555558] uppercase tracking-widest mt-2">${c.name} &bull; ${c.time}</span>
+               </div>
+            </div>
+          `;
+        }).join('');
+        stream.scrollTo({ top: stream.scrollHeight, behavior: 'smooth' });
+      }
+
+      renderComments();
+
+      // Send logic
+      const btn = document.getElementById('send-comment');
+      const input = document.getElementById('comment-input');
+
+      function sendComment() {
+        const text = input.value.trim();
+        if (!text) return;
+        comments.push({
+          name: clientName,
+          from: 'client',
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          text: text
+        });
+        input.value = '';
+        renderComments();
+      }
+
+      btn.onclick = sendComment;
+      input.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendComment(); } };
+
+      document.getElementById('project-layout').classList.remove('invisible');
+    });
+  </script>
+</body>
+
+</html>
+
+
+
+

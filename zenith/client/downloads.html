@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deliverables | Zenith Client Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-dark font-['Inter'] text-[#f0f0ee] flex min-h-screen antialiased">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-light border-r border-[rgba(255,255,255,0.07)] hidden md:flex flex-col shrink-0 fixed inset-y-0 left-0 z-20">
+    <div class="p-8 border-b border-[rgba(255,255,255,0.07)]">
+      <a href="../index.html" class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-dark rounded flex items-center justify-center text-[#f0f0ee] text-sm">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <span class="font-syne font-bold text-xl tracking-tight">Zenith Lab</span>
+      </a>
+    </div>
+
+    <nav class="flex-1 p-6 space-y-2">
+      <a href="index.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+        <i class="fa-solid fa-house group-hover:text-primary transition-colors"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="project.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+        <i class="fa-solid fa-layer-group group-hover:text-primary transition-colors"></i>
+        <span>Project Hub</span>
+      </a>
+      <a href="messages.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#555558] hover:bg-dark hover:text-[#f0f0ee] font-medium transition-all group">
+        <i class="fa-solid fa-comment group-hover:text-primary transition-colors"></i>
+        <span>Messages</span>
+      </a>
+      <a href="downloads.html"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl bg-elevated text-[#f0f0ee] font-bold transition-all">
+        <i class="fa-solid fa-box-archive text-primary"></i>
+        <span>Deliverables</span>
+      </a>
+    </nav>
+
+    <div class="p-6 border-t border-[rgba(255,255,255,0.07)]">
+      <button onclick="(async()=>{await ZenithPortalAuth.logoutClient(); window.location.href='login.html';})()"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 font-bold w-full transition-all">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <div class="flex-1 md:ml-64 flex flex-col">
+    <header
+      class="bg-light border-b border-[rgba(255,255,255,0.07)] h-[74px] flex items-center justify-between px-6 md:px-10 sticky top-0 z-10 transition-all">
+      <h1 class="font-syne text-xl font-bold">Project Deliverables</h1>
+      <div class="flex items-center gap-4">
+        <div class="text-right hidden sm:block">
+          <p id="client-name-header" class="text-sm font-bold leading-tight">Sophia Miller</p>
+          <p class="text-xs text-[#555558]">Project: Brand Identity Redesign</p>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+          <span id="client-initials-header">S</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="downloads-layout" class="flex-1 p-6 md:p-10 invisible">
+      <div id="file-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <!-- Files loaded here -->
+      </div>
+
+      <div class="bg-light border border-[rgba(255,255,255,0.07)] rounded-3xl overflow-hidden shadow-sm">
+        <div class="p-6 border-b border-[rgba(255,255,255,0.07)] bg-dark/50">
+          <h3 class="font-syne font-bold">Global Activity Log</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead
+              class="text-[10px] text-[#555558] bg-light border-b border-[rgba(255,255,255,0.07)] uppercase tracking-widest font-black">
+              <tr>
+                <th class="px-8 py-4">Timestamp</th>
+                <th class="px-8 py-4">Activity</th>
+                <th class="px-8 py-4">Origin</th>
+              </tr>
+            </thead>
+            <tbody id="activity-body" class="divide-y divide-slate-100">
+              <!-- Logs here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/portal-db.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script>
+    ZenithPortalAuth.ready().then(async () => {
+      if (!ZenithPortalAuth.isClientLoggedIn()) {
+        window.location.replace('login.html');
+        return;
+      }
+      const clientName = ZenithPortalAuth.getClientName();
+      const email = ZenithPortalAuth.getClientEmail();
+      document.getElementById('client-name-header').textContent = clientName;
+      document.getElementById('client-initials-header').textContent = clientName.charAt(0);
+      const fileGrid = document.getElementById('file-grid');
+      fileGrid.innerHTML = Array.from({ length: 6 }).map(() => '<div class="bg-light rounded-3xl border border-[rgba(255,255,255,0.07)] p-6 animate-pulse"><div style="height:12px;background:#1f1f24;border-radius:6px;width:70%;margin-bottom:8px;"></div><div style="height:10px;background:#18181c;border-radius:6px;width:45%;margin-bottom:18px;"></div><div style="height:38px;background:#18181c;border-radius:16px;width:100%;"></div></div>').join('');
+
+      const allDownloads = await ZenithSupabase.getRows('client_downloads', {
+        filters: { client_email: email },
+        orderBy: 'date',
+        ascending: false
+      });
+      const downloads = allDownloads;
+
+      if (downloads && downloads.length > 0) {
+        fileGrid.innerHTML = downloads.map(d => `
+          <div class="bg-light rounded-3xl border border-[rgba(255,255,255,0.07)] p-6 hover:shadow-xl hover:border-primary/20 transition-all group flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-dark flex items-center justify-center text-xl shrink-0 group-hover:bg-primary/5 transition-colors">
+                  <i class="fa-solid fa-${d.type === 'PDF' ? 'file-pdf text-red-500' : d.type === 'ZIP' ? 'file-zipper text-blue-500' : 'file-code text-primary'}"></i>
+                </div>
+                <span class="bg-light text-[#555558] text-[10px] uppercase font-black px-2.5 py-1 rounded-full">${d.size}</span>
+              </div>
+              <h3 class="font-bold text-[#f0f0ee] truncate mb-1" title="${d.name}">${d.name}</h3>
+              <p class="text-xs text-[#555558] mb-6">Finalized on: ${new Date(d.date || d.createdAt || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+            </div>
+            <button onclick="alert('Downloading ${d.name}...')" class="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-light border border-[rgba(255,255,255,0.07)] text-sm font-bold text-[#8a8a8a] hover:bg-elevated hover:text-[#f0f0ee] hover:border-primary/30 transition-all">
+              <i class="fa-solid fa-cloud-arrow-down"></i> Access File
+            </button>
+          </div>
+        `).join('');
+      } else {
+        fileGrid.innerHTML = '<div class="bg-light rounded-3xl border border-[rgba(255,255,255,0.07)] p-6 text-[#555558] md:col-span-2 lg:col-span-3">No deliverables available yet</div>';
+      }
+
+      // Activity Log
+      const activityBody = document.getElementById('activity-body');
+      const logs = [
+        { date: 'Today, 10:45 AM', action: 'Download successful', file: 'Brand_Refresh_Final_UI.fig', type: 'success' },
+        { date: 'Oct 28, 02:15 PM', action: 'New version uploaded', file: 'Brand_Guidelines_V2.pdf', type: 'info' },
+        { date: 'Oct 25, 09:30 AM', action: 'Archive generated', file: 'Logo_Pack_Final.zip', type: 'info' }
+      ];
+
+      activityBody.innerHTML = logs.map(l => `
+        <tr class="hover:bg-dark/50 transition-colors">
+          <td class="px-8 py-5 text-[#555558] whitespace-nowrap tabular-nums font-medium">${l.date}</td>
+          <td class="px-8 py-5">
+            <span class="inline-flex items-center gap-1.5 font-bold ${l.type === 'success' ? 'text-emerald-600' : 'text-primary'} text-xs uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full ${l.type === 'success' ? 'bg-emerald-500' : 'bg-primary'}"></span>
+              ${l.action}
+            </span>
+          </td>
+          <td class="px-8 py-5 font-bold text-[#8a8a8a]">${l.file}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('downloads-layout').classList.remove('invisible');
+    });
+  </script>
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 | Lost in the Lab | Zenith Lab</title>
+    <!-- CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        body {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .glitch-text::before {
+            color: #6C3BFF;
+            z-index: -1;
+            animation: glitch 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+
+        .glitch-text::after {
+            color: #00C2FF;
+            z-index: -2;
+            animation: glitch 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-2px, 2px);
+            }
+
+            40% {
+                transform: translate(-2px, -2px);
+            }
+
+            60% {
+                transform: translate(2px, 2px);
+            }
+
+            80% {
+                transform: translate(2px, -2px);
+            }
+
+            100% {
+                transform: translate(0);
+            }
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#6C3BFF', secondary: '#00C2FF', dark: '#111114', light: '#18181c', elevated: '#1f1f24' },
+                    fontFamily: { syne: ['Syne', 'sans-serif'], space: ['Space Grotesk', 'sans-serif'], inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-[#f0f0ee] font-inter antialiased h-screen overflow-hidden flex flex-col">
+
+    <nav class="absolute top-0 w-full z-50 p-8 flex justify-between items-center">
+        <a href="index.html" class="flex items-center gap-3 group">
+            <div
+                class="w-12 h-12 bg-accent-gradient rounded-xl flex items-center justify-center text-[#f0f0ee] group-hover:rotate-12 transition-transform shadow-lg shadow-primary/20">
+                <i class="fa-solid fa-cube text-2xl"></i>
+            </div>
+            <span class="font-syne font-bold text-2xl tracking-tight">Zenith Lab</span>
+        </a>
+    </nav>
+
+    <main class="flex-1 flex flex-col items-center justify-center relative px-6">
+        <!-- Abstract glowing backgrounds -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+            <div
+                class="w-[500px] h-[500px] bg-primary/20 blur-[120px] rounded-full animate-pulse transition-all duration-1000">
+            </div>
+            <div class="absolute top-1/4 -left-20 w-[300px] h-[300px] bg-secondary/10 blur-[100px] rounded-full"></div>
+            <div class="absolute bottom-1/4 -right-20 w-[300px] h-[300px] bg-primary/10 blur-[100px] rounded-full">
+            </div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-2xl">
+            <div class="overflow-hidden mb-4">
+            <h1 class="text-[120px] md:text-[220px] font-syne font-black leading-none bg-clip-text text-transparent bg-gradient-to-b from-[#f0f0ee] to-[#f0f0ee]/20 glitch-text drop-shadow-[0_0_80px_rgba(108,59,255,0.4)]"
+                    data-text="404">404</h1>
+            </div>
+
+            <h2
+                class="reveal-up text-2xl md:text-3xl font-space font-bold tracking-[0.3em] uppercase text-accent-gradient mb-6">
+                SIGNAL LOST
+            </h2>
+
+            <p class="reveal-up text-[#555558] text-lg md:text-xl mb-12 max-w-md mx-auto leading-relaxed">
+                The content you're seeking has drifted into the cinematic void. Let's return to the lab.
+            </p>
+
+            <div class="reveal-up flex justify-center">
+                <a href="index.html"
+                    class="btn-primary group px-10 py-5 rounded-full font-bold text-lg inline-flex items-center gap-3 hover:scale-105 transition-all">
+                    Go Home <i class="fa-solid fa-house group-hover:-translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer
+        class="absolute bottom-8 w-full text-center text-[#555558] text-xs font-space tracking-widest uppercase pointer-events-none">
+        &copy; 2024 Zenith Lab &bull; Visual Excellence Defined
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof gsap !== 'undefined') {
+                const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+                tl.to(".reveal-up", {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.5,
+                    stagger: 0.2,
+                    delay: 0.5
+                });
+
+                // Parallax effect for the background orbs
+                document.addEventListener('mousemove', (e) => {
+                    const mouseX = e.clientX / window.innerWidth - 0.5;
+                    const mouseY = e.clientY / window.innerHeight - 0.5;
+
+                    gsap.to(".absolute.inset-0 div", {
+                        x: mouseX * 50,
+                        y: mouseY * 50,
+                        duration: 2,
+                        ease: "power2.out"
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
+

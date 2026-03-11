@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/portal-auth.js"></script>
+    <script src="../js/portal-db.js"></script>
+    <script src="../js/supabase.js"></script>
+    <script>
+        ZenithPortalAuth.ready().then(async () => {
+            const { data } = await _supabase.auth.getSession();
+            if (!data.session) {
+                window.location.replace('login.html');
+                return;
+            }
+            const role = await _supabase
+                .from('profiles')
+                .select('role')
+                .eq('id', data.session.user.id)
+                .single()
+                .then(r => r.data?.role || 'client');
+
+            if (role === 'owner') window.location.replace('../owner/dashboard.html');
+            else if (role === 'staff') window.location.replace('../staff/dashboard.html');
+            else window.location.replace('index.html');
+        });
+    </script>
+</head>
+
+<body></body>
+
+</html>
